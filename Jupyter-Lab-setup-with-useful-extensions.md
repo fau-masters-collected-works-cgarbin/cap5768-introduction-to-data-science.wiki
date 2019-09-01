@@ -1,0 +1,1 @@
+How to setup Jupyter Lab and add useful extensions
