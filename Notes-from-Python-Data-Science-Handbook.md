@@ -171,7 +171,6 @@ We can count all elements less than 6:
     np.sum(x < 6)
     > 8
 
-
 ## `np.all` and `np.any`
 
 From the [_Working with Boolean Arrays section_](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.06-Boolean-Arrays-and-Masks.ipynb#scrollTo=fEWAeDyKaoGJ).
