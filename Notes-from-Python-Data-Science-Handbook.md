@@ -351,3 +351,5 @@ states.column
 
 > Thus the DataFrame can be thought of as a generalization of a two-dimensional NumPy array, where both the rows and columns have a generalized index for accessing the data.
 
+## [Data Selection in Series](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.02-Data-Indexing-and-Selection.ipynb#scrollTo=L15TOebzFDuM)
+
