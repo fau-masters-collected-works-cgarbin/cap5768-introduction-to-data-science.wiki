@@ -1,3 +1,5 @@
+Things from the textbook [Python Data Science Handbook](Python Data Science Handbook) that I don't yet understand.
+
 # `np.newaxis` used to calculate the distance between points
 
 From the [k-nearest neighbor example](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.08-Sorting.ipynb#scrollTo=ocmCQFHJHWNz): why do we need `np.newaxis` in these particular places?
