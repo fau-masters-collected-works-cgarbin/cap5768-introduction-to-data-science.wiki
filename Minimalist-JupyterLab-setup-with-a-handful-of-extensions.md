@@ -32,9 +32,10 @@ Since this is an environment for data science, we need
 * NumPy, Pandas, and Matplotlib. Seaborn is not needed, but nice to have.
 * A few extensions to help with coding and debugging.
 
-Putting it together, this is the `requirements.txt` file (don't bother with the comments for now - we will cover them later):
+### The Python pieces
 
-### The basics pieces
+This is the `requirements.txt` file for the Python pieces we need.
+
 
 ```
 jupyterlab
@@ -51,9 +52,9 @@ Save the text above into a `requirements.txt` file, then install all dependencie
 
     pip install -r requirements.txt
 
-### The extensions
+### The JupyterLab extensions
 
-Now we need to add the extensions. We will install two extensions (remember, it's a minimalist environment):
+Now we need to add the JupyterLab extensions. We will install two extensions (remember, it's a minimalist environment):
 
 * [A code formatter](https://github.com/ryantam626/jupyterlab_code_formatter), to help us write good code, that conforms to what other Python users expect (the official style guide for Python is known as [PEP-8](https://www.python.org/dev/peps/pep-0008/)).
 * [A variable inspector](https://github.com/lckr/jupyterlab-variableInspector), so we don't have to litter our notebook with `print(...)` to understand what is going on. This is a great time saver.
