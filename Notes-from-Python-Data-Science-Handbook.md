@@ -1,0 +1,37 @@
+Things I learned when reading [Python Data Science Handbook](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/Index.ipynb#scrollTo=Ncq4XiB_UDD0), one of the textbooks we used in the class.
+
+While I had some experience with NumPy and Pandas, reading the book carefully taught me new concepts and features.
+
+This wiki is not an intro to NumPy or Pandas. It lists what I learned beyond the basic usage of NumPy and Pandas. For example, why certain features work in a certain way.
+
+# [The Basics Of NumPy](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.01-Understanding-Data-Types.ipynb#scrollTo=DHEFxUpkAMyU)
+
+## Internal representation of Python objects
+
+[Everything in Python is an object](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.01-Understanding-Data-Types.ipynb#scrollTo=DHEFxUpkAMyU):
+
+    struct _longobject {
+        long ob_refcnt;
+        PyTypeObject *ob_type;
+        size_t ob_size;
+        long ob_digit[1];
+    };
+
+This representation has advantages and disadvantages: 
+
+* The good: it allows Python to be a dynamic, garbage-collected language.
+* The bad: it is not an efficient way to represent well-defined, typed data.
+
+[Why NumPy arrays are more efficient than Python arrays](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.01-Understanding-Data-Types.ipynb#scrollTo=Szk2-0HKAMyW): 
+NumPy stores arrays as a continuous memory block, while Python stores individual objects (see above).
+
+![NumPy array vs. Python array](https://github.com/fau-masters-collected-works-cgarbin/cap5768-introduction-to-data-science/blob/master/images/numpy-array-vs-python-array.png)
+
+But it has a cost: all elements of a NumPy array must be of the same data type.
+
+
+
+
+
+
+
