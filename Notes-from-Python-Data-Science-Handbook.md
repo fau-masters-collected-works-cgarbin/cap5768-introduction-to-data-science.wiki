@@ -353,3 +353,92 @@ states.column
 
 ## [Data Selection in Series](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.02-Data-Indexing-and-Selection.ipynb#scrollTo=L15TOebzFDuM)
 
+Note the analogies with NumPy arrays with the terminology, e.g. "slicing", "masking", "fancy indexing".
+
+```python
+import pandas as pd
+data = pd.Series([0.25, 0.5, 0.75, 1.0],
+                 index=['a', 'b', 'c', 'd'])
+data
+> a    0.25
+> b    0.50
+> c    0.75
+> d    1.00
+> dtype: float64
+
+data['b']
+> 0.5
+
+# slicing by explicit index
+data['a':'c']
+> a    0.25
+> b    0.50
+> c    0.75
+> dtype: float64
+
+# slicing by implicit integer index
+# NOTE how it does not include the final index.
+# unlike the slicing by explicit index (above)
+data[0:2]
+> a    0.25
+> b    0.50
+> dtype: float64
+
+# masking
+data[(data > 0.3) & (data < 0.8)]
+> b    0.50
+> c    0.75
+> dtype: float64
+
+# fancy indexing
+data[['a', 'e']]
+> a    0.25
+> e    1.25
+> dtype: float64
+```
+
+### `loc`, `iloc`
+
+What problem they solve: if a `Series` has an explicit integer index, an indexing operation such as `data[1]` users explicit indices, while a slicing operation such as `data[1:3]` uses implicit (Python-style) index.
+
+```python
+data = pd.Series(['a', 'b', 'c'], index=[1, 3, 5])
+data
+> 1    a
+> 3    b
+> 5    c
+> dtype: object
+
+# explicit (Pandas) index when indexing
+data[1]
+'a'
+
+# implicit (Python) index when slicing
+data[1:3]
+> 3    b
+> 5    c
+> dtype: object
+```
+
+How they solve it:
+
+* `loc` always refers to the explicit (Pandas) index
+* `iloc` always refers to the implicit (Python) index
+
+```python
+data.loc[1]
+> 'a'
+
+data.loc[1:3]
+> 1    a
+> 3    b
+> dtype: object
+
+data.iloc[1]
+'b'
+
+data.iloc[1:3]
+> 3    b
+> 5    c
+> dtype: object
+```
