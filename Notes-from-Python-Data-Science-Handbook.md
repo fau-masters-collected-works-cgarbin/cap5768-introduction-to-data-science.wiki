@@ -204,3 +204,17 @@ They can also be used in a specific axis:
 np.all(x < 8, axis=1)
 array([ True, False,  True], dtype=bool)
 ```
+
+## [Complex filter with boolean operators](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.06-Boolean-Arrays-and-Masks.ipynb#scrollTo=ZDiHFHtGaoGg)
+
+We can combine filters with the logical operators &, |, ^ and ~.
+
+Example:
+
+    np.sum((inches > 0.5) & (inches < 1))
+
+**IMPORTANT**: parentheses are mandatory in this case, to resolve operator precedence. Without parentheses, it would be interpreted as:
+
+    inches > (0.5 & inches) < 1
+
+
