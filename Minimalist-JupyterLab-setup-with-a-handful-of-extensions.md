@@ -12,7 +12,7 @@ We use:
     pip install jupyterlab
     jupyter lab
 
-And that's all we need to get started. The rest of this document describes how to get an environment in place that makes better use of JupyterLab's capabilities.
+And that's all we need to get started. The remainder of this document describes how to get an environment in place that makes better use of JupyterLab's capabilities.
 
 The instructions that follow may look complicated at a first glance, but there is really not much to it. Most of the text is to explain what is going on in details. If you want to see what is really needed, skip to the last section in the document for the list of commands to run (not even ten lines).
 
