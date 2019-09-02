@@ -4,7 +4,7 @@ While I had some experience with NumPy and Pandas, reading the book carefully ta
 
 This wiki is not an intro to NumPy or Pandas. It lists what I learned beyond the basic usage of NumPy and Pandas. (for example, why certain features work in a certain way) and notes for items I tend to forget (slicing syntax - keep forgetting the details).
 
-# [The Basics Of NumPy](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.01-Understanding-Data-Types.ipynb#scrollTo=DHEFxUpkAMyU)
+# [Introduction to NumPy](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.01-Understanding-Data-Types.ipynb#scrollTo=DHEFxUpkAMyU)
 
 ## NumPy vs. Python data structures
 
