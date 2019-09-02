@@ -151,3 +151,42 @@ array([[1],
 How to visualize broadcasting (expanding dimensions):
 
 ![NumPy broadcast visualization](https://github.com/fau-masters-collected-works-cgarbin/cap5768-introduction-to-data-science/blob/master/images/numpy-broadcast-visualization.png)
+
+## `np.all` and `np.any`
+
+Given `x` as the matrix
+
+```
+[[5 0 3 3]
+ [7 9 3 5]
+ [2 4 7 6]]
+```
+
+Then `np.any` and `np.all` result in:
+
+```python
+
+# are there any values greater than 8?
+np.any(x > 8)
+True
+
+# are there any values less than zero?
+np.any(x < 0)
+False
+
+# are all values less than 10?
+np.all(x < 10)
+True
+
+# are all values equal to 6?
+np.all(x == 6)
+False
+```
+
+They can also be used in a specific axis:
+
+```python
+# are all values in each row less than 8?
+np.all(x < 8, axis=1)
+array([ True, False,  True], dtype=bool)
+```
