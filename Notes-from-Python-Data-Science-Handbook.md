@@ -36,10 +36,12 @@ big_array = np.random.rand(1000000)
 %timeit sum(big_array)    # Python sum()
 %timeit np.sum(big_array) # NumPy np.sum()
 
-10 loops, best of 3: 104 ms per loop
-1000 loops, best of 3: 442 µs per loop
+10 loops, best of 3: 104 ms per loop    # Python
+1000 loops, best of 3: 442 µs per loop  # NumPy
 ```
 
-But this representation has a cost: all elements of a NumPy array must be of the same data type.
+> ⚠️ Therefore, **always** prefer the NumPy function over the Python function.
+
+But this representation has a cost: all elements of a NumPy array must be of the same data type. Usually not a problem, just need to keep it mind.
 
 
