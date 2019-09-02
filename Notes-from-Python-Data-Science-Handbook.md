@@ -284,7 +284,7 @@ plt.scatter(selection[:, 0], selection[:, 1],
 
 ## The Pandas `Series` and `DataFrame` objects
 
-### ˜Series`
+### `Series`
 
 A `Series` object is a one-dimensional array of indexed data, with a `value` and an `index` attribute.
 
@@ -293,12 +293,12 @@ A `Series` object is a one-dimensional array of indexed data, with a `value` and
 ```python
 data = pd.Series([0.25, 0.5, 0.75, 1.0],
                  index=['a', 'b', 'c', 'd'])
-datadata
-a    0.25
-b    0.50
-c    0.75
-d    1.00
-dtype: float64
+data
+> a    0.25
+> b    0.50
+> c    0.75
+> d    1.00
+> dtype: float64
 
 data.values
 > array([ 0.25,  0.5 ,  0.75,  1.  ])
