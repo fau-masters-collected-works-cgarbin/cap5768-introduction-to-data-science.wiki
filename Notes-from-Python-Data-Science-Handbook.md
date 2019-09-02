@@ -42,6 +42,6 @@ big_array = np.random.rand(1000000)
 
 > ⚠️ Therefore, **always** prefer the NumPy function over the Python function.
 
-But this representation has a cost: all elements of a NumPy array must be of the same data type. Usually not a problem, just need to keep it mind.
+But this representation has a cost: all elements of a NumPy array must be of the same data type. Usually it's not a problem, just need to keep it mind.
 
 
