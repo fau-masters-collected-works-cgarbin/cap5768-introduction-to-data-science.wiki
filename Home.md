@@ -2,7 +2,7 @@ CAP-5768 Introduction to Data Science Fall 2019
 
 # Minimalist Jupyter Lab setup
 
-[[Minimalist Jupyter Lab setup, with a handful of useful extensions|Jupyter-Lab-setup-with-useful-extensions]]
+How to create a [[minimalist Jupyter Lab setup, with a handful of useful extensions|Minimalist-JupyterLab-setup-with-a-handful-of-extensions]].
 
 # Notes from _Python Data Science Handbook_
 
