@@ -2,7 +2,7 @@ Things I learned when reading [Python Data Science Handbook](https://colab.resea
 
 While I had some experience with NumPy and Pandas, reading the book carefully taught me new concepts and features.
 
-This wiki is not an intro to NumPy or Pandas. It lists what I learned beyond the basic usage of NumPy and Pandas. For example, why certain features work in a certain way.
+This wiki is not an intro to NumPy or Pandas. It lists what I learned beyond the basic usage of NumPy and Pandas. (for example, why certain features work in a certain way) and notes for items I tend to forget (slicing syntax - keep forgetting the details).
 
 # [The Basics Of NumPy](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.01-Understanding-Data-Types.ipynb#scrollTo=DHEFxUpkAMyU)
 
@@ -31,7 +31,7 @@ This representation makes NumPy functions much, much faster than the equivalent 
 
 [For example](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.04-Computation-on-arrays-aggregates.ipynb):
 
-```
+```python
 big_array = np.random.rand(1000000)
 %timeit sum(big_array)    # Python sum()
 %timeit np.sum(big_array) # NumPy np.sum()
@@ -42,6 +42,63 @@ big_array = np.random.rand(1000000)
 
 > ⚠️ Therefore, **always** prefer the NumPy function over the Python function.
 
-But this representation has a cost: all elements of a NumPy array must be of the same data type. Usually it's not a problem, just need to keep it mind.
+But this representation has a cost: all elements of a NumPy array must be of the same data type. Usually it's not a problem, just need to keep in mind.
 
+## [Slicing arrays](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.02-The-Basics-Of-NumPy-Arrays.ipynb#scrollTo=BJBRRxrqANNP)
 
+How to interpret the slicing parameters:
+
+    x[start:stop:step]
+
+When not provided, they default to `start=0, stop=size of dimension, step=1`, which results in these examples from that section:
+
+```python
+x = np.arange(10)
+array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
+
+x[:5]  # first five elements
+array([0, 1, 2, 3, 4])
+
+x[5:]  # elements after index 5
+array([5, 6, 7, 8, 9])
+
+x[4:7]  # middle sub-array
+array([4, 5, 6])
+
+x[::2]  # every other element
+array([0, 2, 4, 6, 8])
+
+x[1::2]  # every other element, starting at index 1
+array([1, 3, 5, 7, 9])
+```
+
+For multi-dimensional arrays:
+
+```python
+x2
+array([[12,  5,  2,  4],
+       [ 7,  6,  8,  8],
+       [ 1,  6,  7,  7]])
+
+x2[:2, :3]  # two rows, three columns
+array([[12,  5,  2],
+       [ 7,  6,  8]])
+
+x2[:3, ::2]  # all rows, every other column
+array([[12,  2],
+       [ 7,  8],
+       [ 1,  7]])
+```
+
+And accessing specific columns and rows:
+
+```python
+print(x2[:, 0])  # first column of x2
+[12  7  1]
+
+print(x2[0, :])  # first row of x2
+[12  5  2  4]
+
+print(x2[0])  # equivalent to x2[0, :] (above)
+[12  5  2  4]
+```
