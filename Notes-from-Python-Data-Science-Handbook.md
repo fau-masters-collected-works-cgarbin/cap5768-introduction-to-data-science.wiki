@@ -2,7 +2,7 @@ Things I learned when reading [Python Data Science Handbook](https://colab.resea
 
 While I had some experience with NumPy and Pandas, reading the book carefully taught me new concepts and features.
 
-This wiki is not an intro to NumPy or Pandas. It lists what I learned beyond the basic usage of NumPy and Pandas. (for example, why certain features work in a certain way) and notes for items I tend to forget (slicing syntax - keep forgetting the details).
+This wiki is not an intro to NumPy or Pandas. It describes things I knew in practical use, but lacked the conceptual understanding and lists what I learned beyond the basic usage of NumPy and Pandas. (for example, why certain features work in a certain way) and notes for items I tend to forget (slicing syntax - keep forgetting the details).
 
 # [Introduction to NumPy](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.01-Understanding-Data-Types.ipynb#scrollTo=DHEFxUpkAMyU)
 
@@ -279,3 +279,75 @@ plt.scatter(X[:, 0], X[:, 1], alpha=0.3)
 plt.scatter(selection[:, 0], selection[:, 1],
             facecolor='none', s=200);
 ```
+
+# [Data Manipulation with Pandas](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.00-Introduction-to-Pandas.ipynb)
+
+## The Pandas `Series` and `DataFrame` objects
+
+### ˜Series`
+
+A `Series` object is a one-dimensional array of indexed data, with a `value` and an `index` attribute.
+
+`index` can consist of any value that makes sense in the context. It defaults to integers is not specified.
+
+```python
+data = pd.Series([0.25, 0.5, 0.75, 1.0],
+                 index=['a', 'b', 'c', 'd'])
+datadata
+a    0.25
+b    0.50
+c    0.75
+d    1.00
+dtype: float64
+
+data.values
+> array([ 0.25,  0.5 ,  0.75,  1.  ])
+
+data.index
+> Index(['a', 'b', 'c', 'd'], dtype='object')
+```
+
+Series as a specialized dictionary
+
+> In this way, you can think of a Pandas Series a bit like a specialization of a Python dictionary. A dictionary is a structure that maps arbitrary keys to a set of arbitrary values, and a Series is a structure which maps typed keys to a set of typed values. This typing is important: just as the type-specific compiled code behind a NumPy array makes it more efficient than a Python list for certain operations, the type information of a Pandas Series makes it much more efficient than Python dictionaries for certain operations.
+
+### `DataFrame`
+
+> Just as you might think of a two-dimensional array as an ordered sequence of aligned one-dimensional columns, you can think of a DataFrame as a sequence of aligned Series objects. Here, by "aligned" we mean that they share the same index.
+
+```python
+population_dict = {'California': 38332521,
+                   'Texas': 26448193,
+                   'New York': 19651127,
+                   'Florida': 19552860,
+                   'Illinois': 12882135}
+population = pd.Series(population_dict)
+
+area_dict = {'California': 423967, 'Texas': 695662, 'New York': 141297,
+             'Florida': 170312, 'Illinois': 149995}
+area = pd.Series(area_dict)
+
+states = pd.DataFrame({'population': population,
+                       'area': area})
+states
+
+>                 area     population
+> California      423967   38332521
+> Florida         170312   19552860
+> Illinois        149995   12882135
+> New York        141297   19651127
+> Texas           695662   26448193
+```
+
+It has an `index` attribute and a `column` attribute (which is of the same data type as the `index` attribute):
+
+```python
+states.index
+> Index(['California', 'Florida', 'Illinois', 'New York', 'Texas'], dtype='object')
+
+states.column
+> Index(['area', 'population'], dtype='object')
+```
+
+> Thus the DataFrame can be thought of as a generalization of a two-dimensional NumPy array, where both the rows and columns have a generalized index for accessing the data.
+
