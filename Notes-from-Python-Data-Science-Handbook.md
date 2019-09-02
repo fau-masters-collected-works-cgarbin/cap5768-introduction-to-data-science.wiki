@@ -248,3 +248,15 @@ Filters can also be combined:
 print("Median precip on non-summer rainy days (inches):",
       np.median(inches[rainy & ~summer]))
 ``` 
+
+## [Fancy Indexing](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.07-Fancy-Indexing.ipynb#scrollTo=x6BksTwFo5Nl)
+
+Fancy indexing is indexing with an array of indices.
+
+Given
+
+```python
+_x = [51 92 14 71 60 20 82 86 74 74]_
+
+
+```
