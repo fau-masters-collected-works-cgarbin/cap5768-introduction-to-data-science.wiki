@@ -36,8 +36,8 @@ big_array = np.random.rand(1000000)
 %timeit sum(big_array)    # Python sum()
 %timeit np.sum(big_array) # NumPy np.sum()
 
-10 loops, best of 3: 104 ms per loop    # Python
-1000 loops, best of 3: 442 µs per loop  # NumPy
+> 10 loops, best of 3: 104 ms per loop    # Python
+> 1000 loops, best of 3: 442 µs per loop  # NumPy
 ```
 
 > ⚠️ Therefore, **always** prefer the NumPy function over the Python function.
@@ -54,53 +54,53 @@ When not provided, they default to `start=0, stop=size of dimension, step=1`, wh
 
 ```python
 x = np.arange(10)
-array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
+> array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
 
 x[:5]  # first five elements
-array([0, 1, 2, 3, 4])
+> array([0, 1, 2, 3, 4])
 
 x[5:]  # elements after index 5
-array([5, 6, 7, 8, 9])
+> array([5, 6, 7, 8, 9])
 
 x[4:7]  # middle sub-array
-array([4, 5, 6])
+> array([4, 5, 6])
 
 x[::2]  # every other element
-array([0, 2, 4, 6, 8])
+> array([0, 2, 4, 6, 8])
 
 x[1::2]  # every other element, starting at index 1
-array([1, 3, 5, 7, 9])
+> array([1, 3, 5, 7, 9])
 ```
 
 For multi-dimensional arrays:
 
 ```python
 x2
-array([[12,  5,  2,  4],
+> array([[12,  5,  2,  4],
        [ 7,  6,  8,  8],
        [ 1,  6,  7,  7]])
 
 x2[:2, :3]  # two rows, three columns
-array([[12,  5,  2],
-       [ 7,  6,  8]])
+> array([[12,  5,  2],
+>        [ 7,  6,  8]])
 
 x2[:3, ::2]  # all rows, every other column
-array([[12,  2],
-       [ 7,  8],
-       [ 1,  7]])
+> array([[12,  2],
+>        [ 7,  8],
+>        [ 1,  7]])
 ```
 
 And accessing specific columns and rows:
 
 ```python
 print(x2[:, 0])  # first column of x2
-[12  7  1]
+> [12  7  1]
 
 print(x2[0, :])  # first row of x2
-[12  5  2  4]
+> [12  5  2  4]
 
 print(x2[0])  # equivalent to x2[0, :] (above)
-[12  5  2  4]
+> [12  5  2  4]
 ```
 
 ## The `axis` parameters in the aggregate functions
@@ -113,15 +113,15 @@ Examples:
 
 ```python
 M = np.random.random((3, 4))
-[[ 0.8967576   0.03783739  0.75952519  0.06682827]
- [ 0.8354065   0.99196818  0.19544769  0.43447084]
- [ 0.66859307  0.15038721  0.37911423  0.6687194 ]]
+> [[ 0.8967576   0.03783739  0.75952519  0.06682827]
+>  [ 0.8354065   0.99196818  0.19544769  0.43447084]
+>  [ 0.66859307  0.15038721  0.37911423  0.6687194 ]]
 
 M.min(axis=0) # columns
-array([ 0.66859307,  0.03783739,  0.19544769,  0.06682827])
+> array([ 0.66859307,  0.03783739,  0.19544769,  0.06682827])
 
 M.max(axis=1) # rows
-array([ 0.8967576 ,  0.99196818,  0.6687194 ])
+> array([ 0.8967576 ,  0.99196818,  0.6687194 ])
 ```
 
 ## The `np.newaxis` keyword
@@ -133,17 +133,17 @@ x = np.array([1, 2, 3])
 
 # Standard reshaping
 x.reshape((1, 3))
-array([[1, 2, 3]])
+> array([[1, 2, 3]])
 
 # Reshaping with np.newaxis
 x[np.newaxis, :]
-array([[1, 2, 3]])
+> array([[1, 2, 3]])
 
 # Same for column reshaping
 x[:, np.newaxis]
-array([[1],
-       [2],
-       [3]])
+> array([[1],
+>        [2],
+>        [3]])
 ```
 
 ## [Visualizing broadcasting](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.05-Computation-on-arrays-broadcasting.ipynb#scrollTo=3rBTalQf83Q7)
@@ -169,7 +169,7 @@ Given `x` as the matrix
 We can count all elements less than 6:
 
     np.sum(x < 6)
-    8
+    > 8
 
 
 ## `np.all` and `np.any`
@@ -182,19 +182,19 @@ Using the same `x` as in the previous section:
 
 # are there any values greater than 8?
 np.any(x > 8)
-True
+> True
 
 # are there any values less than zero?
 np.any(x < 0)
-False
+> False
 
 # are all values less than 10?
 np.all(x < 10)
-True
+> True
 
 # are all values equal to 6?
 np.all(x == 6)
-False
+> False
 ```
 
 They can also be used in a specific axis:
@@ -202,7 +202,7 @@ They can also be used in a specific axis:
 ```python
 # are all values in each row less than 8?
 np.all(x < 8, axis=1)
-array([ True, False,  True], dtype=bool)
+> array([ True, False,  True], dtype=bool)
 ```
 
 ## [Complex filter with boolean operators](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.06-Boolean-Arrays-and-Masks.ipynb#scrollTo=ZDiHFHtGaoGg)
@@ -253,10 +253,30 @@ print("Median precip on non-summer rainy days (inches):",
 
 Fancy indexing is indexing with an array of indices.
 
-Given
+```python
+x = [51 92 14 71 60 20 82 86 74 74]
+
+ind = [3, 7, 4]
+x[ind]
+> array([71, 86, 60])
+```
+
+Example: select random samples from an array, commonly used to split datasets into train/split sets.
 
 ```python
-_x = [51 92 14 71 60 20 82 86 74 74]_
+X = ... # a two-dimensional array with two columns and 100 rows (samples)
 
+# Select 20 random indices
+indices = np.random.choice(X.shape[0], 20, replace=False)
+indices
+> array([93, 45, 73, 81, 50, 10, 98, 94,  4, 64, 65, 89, 47, 84, 82, 80, 25,
+>        90, 63, 20])
 
+# Extract them into their own array
+selection = X[indices]  # fancy indexing here
+
+# Plot the entire dataset, then the selected ones in a different way
+plt.scatter(X[:, 0], X[:, 1], alpha=0.3)
+plt.scatter(selection[:, 0], selection[:, 1],
+            facecolor='none', s=200);
 ```
