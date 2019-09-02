@@ -102,3 +102,9 @@ print(x2[0, :])  # first row of x2
 print(x2[0])  # equivalent to x2[0, :] (above)
 [12  5  2  4]
 ```
+
+## [Visualizing broadcasting](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.05-Computation-on-arrays-broadcasting.ipynb#scrollTo=3rBTalQf83Q7)
+
+How to visualize broadcasting (expanding dimensions):
+
+![NumPy broadcast visualization](https://github.com/fau-masters-collected-works-cgarbin/cap5768-introduction-to-data-science/blob/master/images/numpy-broadcast-visualization.png)
