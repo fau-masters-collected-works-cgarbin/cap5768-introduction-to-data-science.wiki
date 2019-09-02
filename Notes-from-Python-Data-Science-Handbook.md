@@ -152,9 +152,11 @@ How to visualize broadcasting (expanding dimensions):
 
 ![NumPy broadcast visualization](https://github.com/fau-masters-collected-works-cgarbin/cap5768-introduction-to-data-science/blob/master/images/numpy-broadcast-visualization.png)
 
-## `np.all` and `np.any`
+## Counting entries
 
 From the [_Working with Boolean Arrays section_](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.06-Boolean-Arrays-and-Masks.ipynb#scrollTo=fEWAeDyKaoGJ).
+
+Since True and False are converted to 1 and 0 respectively, counting entries is a two-step process:apply a filter and call `np.sum`.
 
 Given `x` as the matrix
 
@@ -164,7 +166,17 @@ Given `x` as the matrix
  [2 4 7 6]]
 ```
 
-Then `np.any` and `np.all` result in:
+We can count all elements less than 6:
+
+    np.sum(x < 6)
+    8
+
+
+## `np.all` and `np.any`
+
+From the [_Working with Boolean Arrays section_](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.06-Boolean-Arrays-and-Masks.ipynb#scrollTo=fEWAeDyKaoGJ).
+
+Using the same `x` as in the previous section:
 
 ```python
 
