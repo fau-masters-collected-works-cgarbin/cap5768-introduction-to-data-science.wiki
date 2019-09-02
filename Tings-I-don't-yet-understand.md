@@ -1,0 +1,81 @@
+# `np.newaxis` used to calculate the distance between points
+
+From the [k-nearest neighbor example](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.08-Sorting.ipynb#scrollTo=ocmCQFHJHWNz): why do we need `np.newaxis` in these particular places?
+
+Is starts with a 10x2 matrix, where each row is the (x,y) coordinate for the point:
+
+```python
+X = rand.rand(10, 2)
+display(X)
+> array([[0.00706631, 0.02306243],
+>        [0.52477466, 0.39986097],
+>        [0.04666566, 0.97375552],
+>        [0.23277134, 0.09060643],
+>        [0.61838601, 0.38246199],
+>        [0.98323089, 0.46676289],
+>        [0.85994041, 0.68030754],
+>        [0.45049925, 0.01326496],
+>        [0.94220176, 0.56328822],
+>        [0.3854165 , 0.01596625]])
+```
+
+Then it calculates the distance squared as
+
+    dist_sq = np.sum((X[:, np.newaxis, :] - X[np.newaxis, :, :]) ** 2, axis=-1)
+
+Unpacking the first part:
+
+    # for each pair of points, compute differences in their coordinates
+    differences = X[:, np.newaxis, :] - X[np.newaxis, :, :]
+
+But it's still not clear why we need the `np.newaxis` in those specific places.
+
+The first part results in:
+
+```python
+X[:, np.newaxis, :]
+> array([[[0.00706631, 0.02306243]],
+>        [[0.52477466, 0.39986097]],
+>        [[0.04666566, 0.97375552]],
+>        [[0.23277134, 0.09060643]],
+>        [[0.61838601, 0.38246199]],
+>        [[0.98323089, 0.46676289]],
+>        [[0.85994041, 0.68030754]],
+>        [[0.45049925, 0.01326496]],
+>        [[0.94220176, 0.56328822]],
+>        [[0.3854165 , 0.01596625]]])
+```
+
+The second part results in:
+
+```python:
+X[np.newaxis, :, :]
+> array([[[0.00706631, 0.02306243],
+>         [0.52477466, 0.39986097],
+>         [0.04666566, 0.97375552],
+>         [0.23277134, 0.09060643],
+>         [0.61838601, 0.38246199],
+>         [0.98323089, 0.46676289],
+>         [0.85994041, 0.68030754],
+>         [0.45049925, 0.01326496],
+>         [0.94220176, 0.56328822],
+>         [0.3854165 , 0.01596625]]])
+```
+
+They can be visualized as
+
+```
+X[:, np.newaxis, :]             X[np.newaxis, :, :]
+ +-----------------------+      +-----------------------+
+ | +-------------------+ |      | +-------------------+ |
+ | | +---------------+ | |      | | +---------------+ | |
+ | | | x, y          | | |      | | | x, y          | | |
+ | | +---------------+ | |      | | +---------------+ | |
+ | +-------------------+ |      | | +---------------+ | |
+ | +-------------------+ |      | | | x, y          | | |
+ | | +---------------+ | |      | | +---------------+ | |
+ | | | x, y          | | |      | +-------------------+ |
+ | | +---------------+ | |      ...
+ | +-------------------+ | 
+ ...    
+```
