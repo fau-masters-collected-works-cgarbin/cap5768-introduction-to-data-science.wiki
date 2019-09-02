@@ -28,7 +28,7 @@ Unpacking the first part:
     # for each pair of points, compute differences in their coordinates
     differences = X[:, np.newaxis, :] - X[np.newaxis, :, :]
 
-But it's still not clear why we need the `np.newaxis` in those specific places.
+But it's still not clear why we need the `np.newaxis` in those specific places. I know it's related to the broadcast of the `-` operator, but still can't see why.
 
 The first part results in:
 
