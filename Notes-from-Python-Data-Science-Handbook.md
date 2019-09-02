@@ -105,7 +105,7 @@ print(x2[0])  # equivalent to x2[0, :] (above)
 
 ## The `axis` parameters in the aggregate functions
 
-[How to think of the `axis` parameter](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.04-Computation-on-arrays-aggregates.ipynb#scrollTo=EKWPHsd1Mx09):
+[How to think about the `axis` parameter](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.04-Computation-on-arrays-aggregates.ipynb#scrollTo=EKWPHsd1Mx09):
 
 > The way the axis is specified here can be confusing to users coming from other languages. **The axis keyword specifies the dimension of the array that will be collapsed**, rather than the dimension that will be returned. So specifying axis=0 means that the first axis will be collapsed: for two-dimensional arrays, this means that values within each column will be aggregated.
 
