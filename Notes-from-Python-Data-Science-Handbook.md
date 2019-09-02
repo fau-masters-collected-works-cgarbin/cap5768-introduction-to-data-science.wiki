@@ -217,4 +217,24 @@ Example:
 
     inches > (0.5 & inches) < 1
 
+## [Using masks to operate on subsets of data](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.06-Boolean-Arrays-and-Masks.ipynb#scrollTo=kdZI3ONuaoGr)
 
+```python
+# construct a mask of all rainy days
+rainy = (inches > 0)
+
+# construct a mask of all summer days (June 21st is the 172nd day)
+days = np.arange(365)
+summer = (days > 172) & (days < 262)
+
+print("Median precip on rainy days in 2014 (inches):   ",
+      np.median(inches[rainy]))
+
+print("Median precip on summer days in 2014 (inches):  ",
+      np.median(inches[summer]))
+print("Maximum precip on summer days in 2014 (inches): ",
+      np.max(inches[summer]))
+
+print("Median precip on non-summer rainy days (inches):",
+      np.median(inches[rainy & ~summer]))
+``` 
