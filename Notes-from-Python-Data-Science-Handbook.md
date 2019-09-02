@@ -6,7 +6,7 @@ This wiki is not an intro to NumPy or Pandas. It lists what I learned beyond the
 
 # [The Basics Of NumPy](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.01-Understanding-Data-Types.ipynb#scrollTo=DHEFxUpkAMyU)
 
-## Internal representation of Python objects
+## NumPy vs. Python data structures
 
 [Everything in Python is an object](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.01-Understanding-Data-Types.ipynb#scrollTo=DHEFxUpkAMyU):
 
@@ -27,11 +27,19 @@ NumPy stores arrays as a continuous memory block, while Python stores individual
 
 ![NumPy array vs. Python array](https://github.com/fau-masters-collected-works-cgarbin/cap5768-introduction-to-data-science/blob/master/images/numpy-array-vs-python-array.png)
 
-But it has a cost: all elements of a NumPy array must be of the same data type.
+This representation makes NumPy functions much, much faster than the equivalent Python function.
 
+[For example](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.04-Computation-on-arrays-aggregates.ipynb):
 
+```
+big_array = np.random.rand(1000000)
+%timeit sum(big_array)    # Python sum()
+%timeit np.sum(big_array) # NumPy np.sum()
 
+10 loops, best of 3: 104 ms per loop
+1000 loops, best of 3: 442 µs per loop
+```
 
-
+But this representation has a cost: all elements of a NumPy array must be of the same data type.
 
 
