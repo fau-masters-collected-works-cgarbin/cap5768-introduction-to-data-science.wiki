@@ -230,7 +230,7 @@ days = np.arange(365)
 summer = (days > 172) & (days < 262)
 ```
 
-Now use then to look into subset of data:
+Now use them to look into subset of data:
 
 ```python
 print("Median precip on rainy days in 2014 (inches):   ",
