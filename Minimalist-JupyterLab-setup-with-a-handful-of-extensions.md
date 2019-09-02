@@ -83,7 +83,6 @@ The official site for the variable inspector is [here](https://github.com/lckr/j
 
 ```
 jupyter labextension install @lckr/jupyterlab_variableinspector
-jupyter serverextension enable --py jupyterlab_variableinspector
 ```
 
 The variable inspector is available in the context menu: right-click anywhere in the notebook and choose `Open Variable Inspector`. See a [nice animation on the official site](https://github.com/lckr/jupyterlab-variableInspector).
