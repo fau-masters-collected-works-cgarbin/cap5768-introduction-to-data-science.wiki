@@ -154,6 +154,8 @@ How to visualize broadcasting (expanding dimensions):
 
 ## `np.all` and `np.any`
 
+From the [_Working with Boolean Arrays section_](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.06-Boolean-Arrays-and-Masks.ipynb#scrollTo=fEWAeDyKaoGJ).
+
 Given `x` as the matrix
 
 ```
