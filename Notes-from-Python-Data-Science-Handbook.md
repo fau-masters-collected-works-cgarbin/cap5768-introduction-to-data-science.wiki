@@ -109,6 +109,30 @@ print(x2[0])  # equivalent to x2[0, :] (above)
 
 > The way the axis is specified here can be confusing to users coming from other languages. **The axis keyword specifies the dimension of the array that will be collapsed**, rather than the dimension that will be returned. So specifying axis=0 means that the first axis will be collapsed: for two-dimensional arrays, this means that values within each column will be aggregated.
 
+## The `np.newaxis` keyword
+
+When [reshaping arrays](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.02-The-Basics-Of-NumPy-Arrays.ipynb#scrollTo=3_c8tAhhVjCn), the keyword `np.newaxis` can be used to more explicitly indicate we want to convert a one-dimensional array into a two-dimensional matrix.
+
+```python
+x = np.array([1, 2, 3])
+
+# Standard reshaping
+x.reshape((1, 3))
+array([[1, 2, 3]])
+
+# Reshaping with np.newaxis
+x[np.newaxis, :]
+array([[1, 2, 3]])
+
+# Same for column reshaping
+x[:, np.newaxis]
+array([[1],
+       [2],
+       [3]])
+```
+
+
+
 Examples:
 
 ```python
