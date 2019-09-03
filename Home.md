@@ -8,5 +8,5 @@ How to create a [[minimalist JupyterLab setup, with a handful of useful extensio
 
 Notes from the textbook [Python Data Science Handbook](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/Index.ipynb#scrollTo=_MEAa0xo_RG6):
 
-* [[The basics of NumPy|Notes-from-Python-Data-Science-Handbook#the-basics-of-numpy]]
+* [[Notes from the book|Notes-from-Python-Data-Science-Handbook#the-basics-of-numpy]]
 * [[Things I don't yet understand from that book|Things-I-don't-yet-understand]]
