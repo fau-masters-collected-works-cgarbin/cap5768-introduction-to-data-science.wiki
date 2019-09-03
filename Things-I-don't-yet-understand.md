@@ -1,4 +1,4 @@
-Things from the textbook [Python Data Science Handbook](Python Data Science Handbook) that I don't yet understand.
+Things from the textbook [Python Data Science Handbook](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.00-Introduction-to-Pandas.ipynb) that I don't yet understand.
 
 # `np.newaxis` used to calculate the distance between points
 
