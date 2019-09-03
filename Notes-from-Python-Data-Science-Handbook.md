@@ -435,7 +435,7 @@ data.loc[1:3]
 > dtype: object
 
 data.iloc[1]
-'b'
+> 'b'
 
 data.iloc[1:3]
 > 3    b
