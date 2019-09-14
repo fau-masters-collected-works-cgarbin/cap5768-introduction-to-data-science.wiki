@@ -162,3 +162,56 @@ data.iloc[1:3]
 > 5    c
 > dtype: object
 ```
+
+### [Data selection in DataFrame](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.02-Data-Indexing-and-Selection.ipynb#scrollTo=qipFNrLqfCQ1)
+
+Given the DataFrame:
+
+```
+	California	Texas	New York	Florida	Illinois
+area	4.239670e+05	6.956620e+05	1.412970e+05	1.703120e+05	1.499950e+05
+pop	3.833252e+07	2.644819e+07	1.965113e+07	1.955286e+07	1.288214e+07
+density	9.041393e+01	3.801874e+01	1.390767e+02	1.148061e+02	8.588376e+01
+```
+
+Indexing with an integer returns a row:
+
+```python
+data.values[0]
+
+> array([4.23967000e+05, 3.83325210e+07, 9.04139261e+01])
+```
+
+Indexing with name returns a column:
+
+```python
+data['area']
+
+> California    423967
+> Texas         695662
+> New York      141297
+> Florida       170312
+> Illinois      149995
+```
+
+To address specific pieces we use `loc`:
+
+```python
+data.loc['Texas':'Florida', 'pop':'density']
+
+>                pop       density
+> Texas     26448193	 38.018740
+> New York  19651127	139.076746
+> Florida   19552860	114.806121
+```
+
+The same can be done with `iloc`:
+
+```python
+data.iloc[1:4, 1:3]
+
+>                pop       density
+> Texas     26448193	 38.018740
+> New York  19651127	139.076746
+> Florida   19552860	114.806121
+```
