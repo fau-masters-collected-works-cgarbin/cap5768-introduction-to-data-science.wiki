@@ -168,12 +168,24 @@ data.iloc[1:3]
 Given the DataFrame:
 
 ```
-              area	pop	density 
-California  423967	38332521	90.413926
-Texas       695662	26448193	38.018740
-New York    141297	19651127	139.076746
-Florida     170312	19552860	114.806121
-Illinois    149995	12882135	85.883763
+              area       pop     density 
+California  423967  38332521   90.413926
+Texas       695662  26448193   38.018740
+New York    141297  19651127  139.076746
+Florida     170312  19552860  114.806121
+Illinois    149995  12882135   85.883763
+```
+
+The underlying data structure (a two-dimensional matrix) can be accessed with `values`:
+
+```python
+data.values
+
+> array([[4.23967000e+05, 3.83325210e+07, 9.04139261e+01],
+>        [6.95662000e+05, 2.64481930e+07, 3.80187404e+01],
+>        [1.41297000e+05, 1.96511270e+07, 1.39076746e+02],
+>        [1.70312000e+05, 1.95528600e+07, 1.14806121e+02],
+>        [1.49995000e+05, 1.28821350e+07, 8.58837628e+01]])
 ```
 
 Indexing with an integer returns a row:
