@@ -200,7 +200,7 @@ data['area']
 > Illinois      149995
 ```
 
-Contrast with indexing an array (the underlying array) with an integer returns a _row_:
+Contrast with indexing an array (the underlying array) with an integer, which returns a _row_:
 
 ```python
 data.values[0]
