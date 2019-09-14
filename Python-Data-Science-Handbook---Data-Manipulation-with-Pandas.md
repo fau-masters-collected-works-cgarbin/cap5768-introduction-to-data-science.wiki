@@ -250,3 +250,72 @@ data[data.density > 100]
 > New York  141297  19651127  139.076746
 ```
 
+## [Operating on Data in Pandas](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.03-Operations-in-Pandas.ipynb#scrollTo=ML-pOA67l_av)
+
+### [Index alignment](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.03-Operations-in-Pandas.ipynb#scrollTo=HgPC6ZJQl_a_)
+
+Pandas automatically aligns indices when performing operations in Series and DataFrames.
+
+```python
+area = pd.Series({'Alaska': 1723337, 'Texas': 695662,
+                  'California': 423967}, name='area')
+population = pd.Series({'California': 38332521, 'Texas': 26448193,
+                        'New York': 19651127}, name='population')
+
+population / area
+
+> Alaska              NaN
+> California    90.413926
+> New York            NaN
+> Texas         38.018740
+```
+
+It is also possible to specify a value for missing indices to avoid `NaN`:
+
+```python
+A = pd.Series([2, 4, 6], index=[0, 1, 2])
+B = pd.Series([1, 3, 5], index=[1, 2, 3])
+
+A.add(B, fill_value=0)
+
+0    2.0
+1    5.0
+2    9.0
+3    5.0
+```
+
+### Row-wise and column-wise
+
+Operations between DataFrames and Series are applied row-wise by default.
+
+Given the DataFrame `df`:
+
+```
+  Q R S T
+0 3 8 2 4
+1 2 6 4 8
+2 6 1 3 8
+```
+
+Then an operation acts on the rows:
+
+```python
+df - df.iloc[0]
+
+>    Q  R  S  T
+> 0  0  0  0  0
+> 1 -1 -2  2  4
+> 2  3 -7  1  4
+```
+
+Use `axis=0` to apply the operation column-wise. But to do that we need to use the function form of the opearation.
+
+```python
+df.subtract(df['R'], axis=0)
+
+>    Q  R  S  T
+> 0 -5  0 -6 -4
+> 1 -4  0 -2  2
+> 2  5  0  2  7
+```
+
