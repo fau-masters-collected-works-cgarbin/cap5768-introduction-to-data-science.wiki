@@ -117,7 +117,7 @@ data[['a', 'e']]
 > dtype: float64
 ```
 
-### `loc`, `iloc`
+### [`loc`, `iloc`](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.02-Data-Indexing-and-Selection.ipynb#scrollTo=qiJoM0BKfCQl)
 
 What problem they solve: if a `Series` has an explicit integer index, an indexing operation such as `data[1]` uses explicit indices, while a slicing operation such as `data[1:3]` uses implicit (Python-style) index.
 
