@@ -188,15 +188,7 @@ data.values
 >        [1.49995000e+05, 1.28821350e+07, 8.58837628e+01]])
 ```
 
-Indexing with an integer returns a row:
-
-```python
-data.values[0]
-
-> array([4.23967000e+05, 3.83325210e+07, 9.04139261e+01])
-```
-
-Indexing with name returns a column:
+Indexing with a name returns a column:
 
 ```python
 data['area']
@@ -207,6 +199,16 @@ data['area']
 > Florida       170312
 > Illinois      149995
 ```
+
+Contrast with indexing an array (the underlying array) with an integer returns a _row_:
+
+```python
+data.values[0]
+
+> array([4.23967000e+05, 3.83325210e+07, 9.04139261e+01])
+```
+
+Thus the syntax to address specific rows and columns using array-style indexing needs a different convention.
 
 To address specific pieces we use `loc`:
 
@@ -230,5 +232,21 @@ data.iloc[1:4, 1:3]
 > Florida   19552860	114.806121
 ```
 
-Slicing and masking return rows (compare with `data['area']` above):
+Slicing and masking return rows (compare with `data['area']` above, returning a column):
+
+```python
+data['Florida':'Illinois']
+
+>             area       pop     density
+> Florida   170312  19552860  114.806121
+> Illinois  149995  12882135    85.88376
+```
+
+```python
+data[data.density > 100]
+
+>             area       pop     density
+> Florida   170312  19552860  114.806121
+> New York  141297  19651127  139.076746
+```
 
