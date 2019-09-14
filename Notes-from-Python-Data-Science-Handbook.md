@@ -1,10 +1,6 @@
-Things I learned when reading [Python Data Science Handbook](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/Index.ipynb#scrollTo=Ncq4XiB_UDD0), one of the textbooks we used in the class.
-
-While I had some experience with NumPy and Pandas, reading the book carefully taught me new concepts and features.
-
-This wiki is not an intro to NumPy or Pandas. It describes things I knew in practical use, but lacked the conceptual understanding and lists what I learned beyond the basic usage of NumPy and Pandas. (for example, why certain features work in a certain way) and notes for items I tend to forget (slicing syntax - keep forgetting the details).
-
 # [Introduction to NumPy](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.01-Understanding-Data-Types.ipynb#scrollTo=DHEFxUpkAMyU)
+
+Notes from chapter 2, [Introduction to NumPy](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.01-Understanding-Data-Types.ipynb#scrollTo=DHEFxUpkAMyU)
 
 ## NumPy vs. Python data structures
 
