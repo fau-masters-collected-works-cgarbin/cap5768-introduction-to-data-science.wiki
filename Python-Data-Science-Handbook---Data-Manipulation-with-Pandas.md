@@ -345,14 +345,14 @@ A handy way to create multi-index DataFrames: use existing columns (that have re
 > 4  Texas       2000    20851820
 > 5  Texas       2010    25145561
 
-df.set_index(['state',  'year'])
+df.set_index(['state', 'year'])
 
-                  population
-     state  year
-California  2000    33871648
-            2010    37253956
-New York    2000    18976457
-            2010    19378102
-Texas       2000    20851820
-            2010    25145561
+>                   population
+>      state  year
+> California  2000    33871648
+>             2010    37253956
+> New York    2000    18976457
+>             2010    19378102
+> Texas       2000    20851820
+>             2010    25145561
 ```
