@@ -319,3 +319,16 @@ df.subtract(df['R'], axis=0)
 > 2  5  0  2  7
 ```
 
+## [Hierarchical Indexing](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.05-Hierarchical-Indexing.ipynb#scrollTo=npcfBNu0E9sW)
+
+### stack/unstack
+
+````
+California  2000    33871648  unstack
+            2010    37253956  --------------->                     2000       2010
+New York    2000    18976457                      California   33871648   37253956
+            2010    19378102                      New York     18976457   19378102
+Texas       2000    20851820            stack     Texas        20851820   25145561
+            2010    25145561  <--------------
+````
+
