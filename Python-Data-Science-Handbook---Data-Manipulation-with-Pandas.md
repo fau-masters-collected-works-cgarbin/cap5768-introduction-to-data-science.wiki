@@ -332,3 +332,27 @@ Texas       2000    20851820            stack     Texas        20851820   251455
             2010    25145561  <--------------
 ````
 
+###  `set_index`
+
+A handy way to create multi-index DataFrames: use existing columns (that have repeated data).
+
+````python
+>    state       year  population
+> 0  California  2000    33871648
+> 1  California  2010    37253956
+> 2  New York    2000    18976457
+> 3  New York    2010    19378102
+> 4  Texas       2000    20851820
+> 5  Texas       2010    25145561
+
+df.set_index(['state',  'year'])
+
+                  population
+     state  year
+California  2000    33871648
+            2010    37253956
+New York    2000    18976457
+            2010    19378102
+Texas       2000    20851820
+            2010    25145561
+```
