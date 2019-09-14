@@ -168,10 +168,12 @@ data.iloc[1:3]
 Given the DataFrame:
 
 ```
-	California	Texas	New York	Florida	Illinois
-area	4.239670e+05	6.956620e+05	1.412970e+05	1.703120e+05	1.499950e+05
-pop	3.833252e+07	2.644819e+07	1.965113e+07	1.955286e+07	1.288214e+07
-density	9.041393e+01	3.801874e+01	1.390767e+02	1.148061e+02	8.588376e+01
+              area	pop	density 
+California  423967	38332521	90.413926
+Texas       695662	26448193	38.018740
+New York    141297	19651127	139.076746
+Florida     170312	19552860	114.806121
+Illinois    149995	12882135	85.883763
 ```
 
 Indexing with an integer returns a row:
@@ -215,3 +217,6 @@ data.iloc[1:4, 1:3]
 > New York  19651127	139.076746
 > Florida   19552860	114.806121
 ```
+
+Slicing and masking return rows (compare with `data['area']` above):
+
