@@ -278,10 +278,10 @@ B = pd.Series([1, 3, 5], index=[1, 2, 3])
 
 A.add(B, fill_value=0)
 
-0    2.0
-1    5.0
-2    9.0
-3    5.0
+> 0    2.0
+> 1    5.0
+> 2    9.0
+> 3    5.0
 ```
 
 ### Row-wise and column-wise
@@ -308,7 +308,7 @@ df - df.iloc[0]
 > 2  3 -7  1  4
 ```
 
-Use `axis=0` to apply the operation column-wise. But to do that we need to use the function form of the opearation.
+Use `axis=0` to apply the operation column-wise. But to do that we need to use the function form of the operation.
 
 ```python
 df.subtract(df['R'], axis=0)
