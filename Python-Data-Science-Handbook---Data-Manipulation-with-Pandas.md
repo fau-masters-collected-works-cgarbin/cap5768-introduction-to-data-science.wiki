@@ -163,7 +163,7 @@ data.iloc[1:3]
 > dtype: object
 ```
 
-### [Data selection in DataFrame](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.02-Data-Indexing-and-Selection.ipynb#scrollTo=qipFNrLqfCQ1)
+## [Data selection in DataFrame](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.02-Data-Indexing-and-Selection.ipynb#scrollTo=qipFNrLqfCQ1)
 
 Given the DataFrame:
 
