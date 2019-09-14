@@ -404,3 +404,25 @@ df.dropna().describe()
 >
 > While this could certainly be done manually using some combination of the masking, aggregation, and merging commands covered earlier, an important realization is that the intermediate splits do not need to be explicitly instantiated. Rather, the GroupBy can (often) do this in a single pass over the data, updating the sum, mean, count, min, or other aggregate for each group along the way. The power of the GroupBy is that it abstracts away these steps: the user need not think about how the computation is done under the hood, but rather thinks about the operation as a whole.
 
+`groupby` does not return a `DataFrame`; it returns a `DataFrameGroupBy`. It is conceptually a view into the `DataFrame`, from which aggregate functions and other operations can be used. This results in an efficient implementation.
+
+```
+planets.groupby('method')
+> <pandas.core.groupby.DataFrameGroupBy object at 0x117272160>
+
+planets.groupby('method')['orbital_period']
+> <pandas.core.groupby.SeriesGroupBy object at 0x117272da0>
+
+planets.groupby('method')['orbital_period'].median()
+> Astrometry                         631.180000
+> Eclipse Timing Variations         4343.500000
+> Imaging                          27500.000000
+> Microlensing                      3300.000000
+> Orbital Brightness Modulation        0.342887
+> Pulsar Timing                       66.541900
+> Pulsation Timing Variations       1170.000000
+> Radial Velocity                    360.200000
+> Transit                              5.714932
+> Transit Timing Variations           57.011000
+```
+
