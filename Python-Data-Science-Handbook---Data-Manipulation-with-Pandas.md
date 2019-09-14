@@ -1,5 +1,7 @@
 # [Data Manipulation with Pandas](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.00-Introduction-to-Pandas.ipynb)
 
+Notes from chapter 3, [Data Manipulation with Pandas](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.00-Introduction-to-Pandas.ipynb).
+
 ## The Pandas `Series` and `DataFrame` objects
 
 ### `Series`
