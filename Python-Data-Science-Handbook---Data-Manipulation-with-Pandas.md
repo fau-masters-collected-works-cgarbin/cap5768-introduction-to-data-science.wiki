@@ -323,20 +323,20 @@ df.subtract(df['R'], axis=0)
 
 ### stack/unstack
 
-````
+```
 California  2000    33871648  unstack
             2010    37253956  --------------->                     2000       2010
 New York    2000    18976457                      California   33871648   37253956
             2010    19378102                      New York     18976457   19378102
 Texas       2000    20851820            stack     Texas        20851820   25145561
             2010    25145561  <--------------
-````
+```
 
 ###  `set_index`
 
 A handy way to create multi-index DataFrames: use existing columns (that have repeated data).
 
-````python
+```python
 >    state       year  population
 > 0  California  2000    33871648
 > 1  California  2010    37253956
@@ -356,3 +356,51 @@ df.set_index(['state', 'year'])
 > Texas       2000    20851820
 >             2010    25145561
 ```
+
+## [Aggregation and Grouping](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.08-Aggregation-and-Grouping.ipynb#scrollTo=mBVoVkCpjjWV)
+
+DataFrame aggregation returns results within columns by default.
+
+```
+>           A         B
+> 0  0.155995  0.020584
+> 1  0.058084  0.969910
+> 2  0.866176  0.832443
+> 3  0.601115  0.212339
+> 4  0.708073  0.181825
+
+df.mean()
+
+> A  0.477888
+> B  0.443420
+```
+
+Use `axis` to aggregate by row (note that `axis` specifies the dimension to be collapsed).
+
+```python
+df.mean(axis='columns')
+
+> 0    0.088290
+> 1    0.513997
+> 2    0.849309
+> 3    0.406727
+> 4    0.444949
+```
+Quick way to get common aggregated values for a DataFrame:
+
+```
+df.dropna().describe()
+```
+
+### [GroupBy: Split, Apply, Combine](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.08-Aggregation-and-Grouping.ipynb#scrollTo=5Hu0q2NKjjWn)
+
+<img src="https://github.com/fau-masters-collected-works-cgarbin/cap5768-introduction-to-data-science/blob/master/images/pandas-groupby-split-apply-combine.png" width="500">
+
+>  This makes clear what the groupby accomplishes:
+>
+> * The split step involves breaking up and grouping a DataFrame depending on the value of the specified key.
+> * The apply step involves computing some function, usually an aggregate, transformation, or filtering, within the individual groups.
+> * The combine step merges the results of these operations into an output array.
+>
+> While this could certainly be done manually using some combination of the masking, aggregation, and merging commands covered earlier, an important realization is that the intermediate splits do not need to be explicitly instantiated. Rather, the GroupBy can (often) do this in a single pass over the data, updating the sum, mean, count, min, or other aggregate for each group along the way. The power of the GroupBy is that it abstracts away these steps: the user need not think about how the computation is done under the hood, but rather thinks about the operation as a whole.
+
