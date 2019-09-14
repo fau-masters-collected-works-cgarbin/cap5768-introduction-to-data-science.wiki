@@ -119,7 +119,7 @@ data[['a', 'e']]
 
 ### `loc`, `iloc`
 
-What problem they solve: if a `Series` has an explicit integer index, an indexing operation such as `data[1]` users explicit indices, while a slicing operation such as `data[1:3]` uses implicit (Python-style) index.
+What problem they solve: if a `Series` has an explicit integer index, an indexing operation such as `data[1]` uses explicit indices, while a slicing operation such as `data[1:3]` uses implicit (Python-style) index.
 
 ```python
 data = pd.Series(['a', 'b', 'c'], index=[1, 3, 5])
