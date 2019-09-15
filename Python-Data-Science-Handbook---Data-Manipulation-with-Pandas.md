@@ -586,3 +586,32 @@ It is also possible to split in other ways:
 
 ## [Pivot Tables](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.09-Pivot-Tables.ipynb)
 
+# Aggregation vs. Pivot Tables
+
+The dataset:
+
+```python
+import numpy as np
+import pandas as pd
+import seaborn as sns
+titanic = sns.load_dataset('titanic')
+``` 
+
+Survivors by genre and class, using aggregation: 
+
+```python
+titanic.groupby(['sex', 'class'])['survived'].aggregate('mean').unstack()
+```
+
+Using pivot table:
+
+```python
+titanic.pivot_table('survived', index='sex', columns='class')
+```
+
+```
+class      First      Second       Third
+sex			
+female  0.968085    0.921053    0.500000
+male    0.368852    0.157407    0.135447
+```
