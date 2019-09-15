@@ -455,6 +455,8 @@ df.groupby('key').aggregate({'data1': 'min',
 
 Drop data based on _group_ properties.
 
+The result is (usually) a reduced version of the original dataset.
+
 ```python
 def filter_func(x):
     return x['data2'].std() > 4
@@ -529,7 +531,25 @@ From the logs we can see that:
 
 #### Transformation
 
+Transformation applies an operation to all items.
 
+It results in a DataFrame of the same _length_ as the original one, with new (transformed) data.
 
+```python
+df.groupby('key').transform(lambda x: x - x.mean())
 
+>      data1    data2
+> 0     -1.5      1.0
+> 1     -1.5     -3.5
+> 2     -1.5     -3.0
+> 3      1.5     -1.0
+> 4      1.5      3.5
+> 5      1.5      3.0
+```
+
+It is possible to use more than one function ([source](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.transform.html)):
+
+```
+s.transform([np.sqrt, np.exp])
+```
 
