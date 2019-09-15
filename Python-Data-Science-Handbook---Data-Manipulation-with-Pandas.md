@@ -332,7 +332,7 @@ Texas       2000    20851820            stack     Texas        20851820   251455
             2010    25145561  <--------------
 ```
 
-###  `set_index`
+### `set_index`
 
 A handy way to create multi-index DataFrames: use existing columns (that have repeated data).
 
@@ -425,4 +425,111 @@ planets.groupby('method')['orbital_period'].median()
 > Transit                              5.714932
 > Transit Timing Variations           57.011000
 ```
+
+### [Aggregate, filter, transform, apply](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.08-Aggregation-and-Grouping.ipynb#scrollTo=dSZIO-2bjjXC)
+
+Using this DataFrame for the examples:
+
+```
+      key   data1   data2
+0       A       0       5
+1       B       1       0
+2       C       2       3
+3       A       3       3
+4       B       4       7
+5       C       5       9
+```
+
+#### Aggregate
+
+Can take multiple functions or different functions for each column.
+
+```python
+df.groupby('key').aggregate(['min', np.median, max])
+
+df.groupby('key').aggregate({'data1': 'min',
+                             'data2': 'max'})
+```
+
+#### Filtering
+
+Drop data based on _group_ properties.
+
+```python
+def filter_func(x):
+    return x['data2'].std() > 4
+
+df.groupby('key').filter(filter_func)
+
+>       key   data1   data2
+> 1       B       1       0
+> 2       C       2       3
+> 4       B       4       7
+> 5       C       5       9
+```
+
+How it works.
+
+1. `groupby` groups the data set on the given column
+1. The filter function is applied to each group created from the DataFrame
+1. If the filter returns `True`, the group is kept; otherwise, it's removed
+
+We can see that happening if we add logs the filter function:
+
+```python
+def filter_func(x):
+    print(type(x))
+    print(x)
+    
+    s = x['data2'].std()
+    print("std = {:.2f} - will {}".format(s, "keep" if s > 4 else "reject"))
+          
+    return s > 4
+
+df.groupby('key').filter(filter_func)
+
+> <class 'pandas.core.frame.DataFrame'>
+>   key  data1  data2
+> 0   A      0      5
+> 3   A      3      3
+> std = 1.41 - will reject
+> <class 'pandas.core.frame.DataFrame'>
+>   key  data1  data2
+> 1   B      1      0
+> 4   B      4      7
+> std = 4.95 - will keep
+> <class 'pandas.core.frame.DataFrame'>
+>   key  data1  data2
+> 2   C      2      3
+> 5   C      5      9
+> std = 4.24 - will keep
+> <class 'pandas.core.frame.DataFrame'>
+>   key  data1  data2
+> 0   A      0      5
+> 3   A      3      3
+> std = 1.41 - will reject
+> <class 'pandas.core.frame.DataFrame'>
+>   key  data1  data2
+> 1   B      1      0
+> 4   B      4      7
+> std = 4.95 - will keep
+> <class 'pandas.core.frame.DataFrame'>
+>   key  data1  data2
+> 2   C      2      3
+> 5   C      5      9
+> std = 4.24 - will keep
+```
+
+From the logs we can see that:
+
+* The filter function gets a DataFrame created with `groupby`.
+* We see the same DataFrame multiple times (one for each column - guess).
+* Since we have a DataFrame, we can operate on it anyway we need - in this case it's the `std()` function.
+* `std()` is greater than 4 when `key` is `B` or `C` - these are kept
+
+#### Transformation
+
+
+
+
 
