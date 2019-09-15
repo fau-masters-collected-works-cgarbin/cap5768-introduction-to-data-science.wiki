@@ -190,7 +190,8 @@ Name: data2, dtype: int64
 2   -3.0
 5    3.0
 ```
-# Using double brackets `[[...]]`
+
+# Using double brackets `[[...]]` in Pandas
 
 Noticed in the [pivot table chapter](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.09-Pivot-Tables.ipynb#scrollTo=EI6Q0RoYwDsB): the code below uses double brackets `[[...]]`:
 
