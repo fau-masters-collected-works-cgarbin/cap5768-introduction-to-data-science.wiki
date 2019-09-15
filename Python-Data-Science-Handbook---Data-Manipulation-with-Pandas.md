@@ -626,3 +626,26 @@ See also [Pandas documentation on this topic](https://pandas.pydata.org/pandas-d
 names.str.capitalize()
 ```
 
+## [Working with Time Series](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.11-Working-with-Time-Series.ipynb)
+
+### NumPy `datetime64` unit is flexible
+
+> One detail of the datetime64 and timedelta64 objects is that they are built on a fundamental time unit. Because the datetime64 object is limited to 64-bit precision, the range of encodable times is  264  times this fundamental unit. In other words, datetime64 imposes a trade-off between time resolution and maximum time span.
+
+This will create a day-based `datetime64`:
+
+```python
+p.datetime64('2015-07-04')
+```
+
+This will create a minute-based one:
+
+```python
+np.datetime64('2015-07-04 12:00')
+```
+
+Or we can specify a unit:
+
+```python
+np.datetime64('2015-07-04 12:59:59.50', 'ns')
+```
