@@ -190,3 +190,18 @@ Name: data2, dtype: int64
 2   -3.0
 5    3.0
 ```
+# Using double brackets `[[...]]`
+
+Noticed in the [pivot table chapter](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.09-Pivot-Tables.ipynb#scrollTo=EI6Q0RoYwDsB): the code below uses double brackets `[[...]]`:
+
+```python
+import numpy as np
+import pandas as pd
+import seaborn as sns
+titanic = sns.load_dataset('titanic')
+
+print(type(titanic.groupby('sex')[['survived']].mean()))
+titanic.groupby('sex')[['survived']].mean()
+```
+
+Why do we need double, instead of single brackets?
