@@ -205,3 +205,17 @@ titanic.groupby('sex')[['survived']].mean()
 ```
 
 Why do we need double, instead of single brackets?
+
+## Answer
+
+Double brackets return a `DataFrame`, while single brackets return a `Series`:
+
+```python
+print(type(titanic.groupby('sex')[['survived']].mean()))
+> <class 'pandas.core.frame.DataFrame'>
+
+print(type(titanic.groupby('sex')['survived'].mean()))
+> <class 'pandas.core.series.Series'>
+```
+
+The double brackets is not a Pandas syntax. It's the Python syntax for an array. Therefore, when we use double brackets we are passing an array of column names to the function. It may have one or more columns.
