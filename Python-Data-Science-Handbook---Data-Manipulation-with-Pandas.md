@@ -570,3 +570,13 @@ def norm_by_data2(x):
 display('df', "df.groupby('key').apply(norm_by_data2)")
 ```
 
+#### [Specifying a split key](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.08-Aggregation-and-Grouping.ipynb#scrollTo=OsYC3h5AjjXQ)
+
+All examples above used a column name to split the DataFrame.
+
+It is also possible to split in other ways:
+
+* Specific index names
+* A dictionary that maps groups of keys into one key
+* Any Python function
+
