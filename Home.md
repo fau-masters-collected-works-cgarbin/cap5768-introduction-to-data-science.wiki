@@ -19,6 +19,6 @@ And these are [things from that book that I don't yet understand](Python-Data-Sc
 
 Other topics I had to investigate as part of this class.
 
-* [Scatter plots: what variable is used in the x- and y-axis](Scatter-plots:-what-variable-is-used-in-the-x---and-y-axis)
+* [Scatter plots: what variable is used in the x- and y-axis](Scatter-plots---horizontal-and-vertical-axes)
 
 
