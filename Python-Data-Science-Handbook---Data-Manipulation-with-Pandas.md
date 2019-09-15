@@ -2,6 +2,10 @@
 
 Notes from chapter 3, [Data Manipulation with Pandas](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.00-Introduction-to-Pandas.ipynb).
 
+Other references:
+
+* [Official Pandas guide](https://pandas.pydata.org/pandas-docs/stable/user_guide/index.html)
+
 ## The Pandas `Series` and `DataFrame` objects
 
 ### `Series`
@@ -579,4 +583,6 @@ It is also possible to split in other ways:
 * Specific index names
 * A dictionary that maps groups of keys into one key
 * Any Python function
+
+## [Pivot Tables](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.09-Pivot-Tables.ipynb)
 
