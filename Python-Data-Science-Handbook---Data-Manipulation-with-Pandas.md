@@ -553,3 +553,20 @@ It is possible to use more than one function ([source](https://pandas.pydata.org
 s.transform([np.sqrt, np.exp])
 ```
 
+#### `apply()`
+
+This is the "do what you want" option: the function can do whatever it needs to, as long as it returns a DataFrame, a Series or a scalar. The `apply()` function will combine the results into a DataFrame.
+
+But the [Pandas documentation](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.core.groupby.GroupBy.apply.html) has this warning:
+
+> While apply is a very flexible method, its downside is that using it can be quite a bit slower than using more specific methods like agg or transform. Pandas offers a wide range of method that will be much faster than using apply for their specific purposes, so try to use them before reaching for apply.
+
+```python
+def norm_by_data2(x):
+    # x is a DataFrame of group values
+    x['data1'] /= x['data2'].sum()
+    return x
+
+display('df', "df.groupby('key').apply(norm_by_data2)")
+```
+
