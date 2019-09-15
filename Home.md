@@ -14,3 +14,11 @@ Notes from the textbook [Python Data Science Handbook](https://colab.research.go
     * Chapter 3: [Data Manipulation with Pandas](Python-Data-Science-Handbook---Data-Manipulation-with-Pandas)
 
 And these are [things from that book that I don't yet understand](Python-Data-Science-Handbook---Things-I-don't-yet-understand).
+
+# Other topics
+
+Other topics I had to investigate as part of this class.
+
+* [Scatter plots: what variable is used in the x- and y-axis](Scatter-plots:-what-variable-is-used-in-the-x--and-y-axis)
+
+
