@@ -586,7 +586,7 @@ It is also possible to split in other ways:
 
 ## [Pivot Tables](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.09-Pivot-Tables.ipynb)
 
-# Aggregation vs. Pivot Tables
+### Aggregation vs. Pivot Tables
 
 The dataset:
 
@@ -614,5 +614,15 @@ class      First      Second       Third
 sex			
 female  0.968085    0.921053    0.500000
 male    0.368852    0.157407    0.135447
+```
+
+## [Working with Strings](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.10-Working-With-Strings.ipynb)
+
+See also [Pandas documentation on this topic](https://pandas.pydata.org/pandas-docs/stable/user_guide/text.html).
+
+`Series` support vectorized string operations with `.str`. It also handles missing values (e.g. `None`).
+
+```python
+names.str.capitalize()
 ```
 
