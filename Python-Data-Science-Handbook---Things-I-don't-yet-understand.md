@@ -82,3 +82,111 @@ Shape = (10, 1, 2)              Shape = (1, 10, 2)
  | +-------------------+ | 
  ...    
 ```
+
+# `transform` is called for `Series` and `DataFrame`
+
+Not so much about the book, but Pandas itself.
+
+When using `transform`, the transformation function is called for the `Series` in the DataFrame and the DataFrame itself. Seems to be an extra call?
+
+```python
+rng = np.random.RandomState(0)
+df = pd.DataFrame({'key': ['A', 'B', 'C', 'A', 'B', 'C'],
+                   'data1': range(6),
+                   'data2': rng.randint(0, 10, 6)},
+                   columns = ['key', 'data1', 'data2'])
+
+def fmean(x):
+  print("---------")
+  print(type(x))
+  print(x)
+  transformed = x - x.mean()
+  print(transformed)
+  return transformed
+
+df.groupby('key').transform(fmean)
+```
+
+Results in:
+
+```
+---------
+<class 'pandas.core.series.Series'>
+0    0
+3    3
+Name: data1, dtype: int64
+0   -1.5
+3    1.5
+Name: data1, dtype: float64
+---------
+<class 'pandas.core.series.Series'>
+0    0
+3    3
+Name: data1, dtype: int64
+0   -1.5
+3    1.5
+Name: data1, dtype: float64
+---------
+<class 'pandas.core.series.Series'>
+0    5
+3    3
+Name: data2, dtype: int64
+0    1.0
+3   -1.0
+Name: data2, dtype: float64
+---------
+<class 'pandas.core.frame.DataFrame'>
+   data1  data2
+0      0      5
+3      3      3
+   data1  data2
+0   -1.5    1.0
+3    1.5   -1.0
+---------
+<class 'pandas.core.series.Series'>
+1    1
+4    4
+Name: data1, dtype: int64
+1   -1.5
+4    1.5
+Name: data1, dtype: float64
+---------
+<class 'pandas.core.series.Series'>
+1    1
+4    4
+Name: data1, dtype: int64
+1   -1.5
+4    1.5
+Name: data1, dtype: float64
+---------
+<class 'pandas.core.series.Series'>
+1    0
+4    7
+Name: data2, dtype: int64
+1   -3.5
+4    3.5
+Name: data2, dtype: float64
+---------
+<class 'pandas.core.series.Series'>
+2    2
+5    5
+Name: data1, dtype: int64
+2   -1.5
+5    1.5
+Name: data1, dtype: float64
+---------
+<class 'pandas.core.series.Series'>
+2    2
+5    5
+Name: data1, dtype: int64
+2   -1.5
+5    1.5
+Name: data1, dtype: float64
+---------
+<class 'pandas.core.series.Series'>
+2    3
+5    9
+Name: data2, dtype: int64
+2   -3.0
+5    3.0
+```
