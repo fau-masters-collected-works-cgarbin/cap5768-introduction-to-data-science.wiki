@@ -649,3 +649,68 @@ Or we can specify a unit:
 ```python
 np.datetime64('2015-07-04 12:59:59.50', 'ns')
 ```
+
+## [High-Performance Pandas: `eval()` and `query()`](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.12-Performance-Eval-and-Query.ipynb#scrollTo=Tn3A-_meIpoU)
+
+Motivation:
+
+> As we've already seen in previous sections, the power of the PyData stack is built upon the ability of NumPy and Pandas to push basic operations into C via an intuitive syntax: examples are vectorized/broadcasted operations in NumPy, and grouping-type operations in Pandas. While these abstractions are efficient and effective for many common use cases, they often rely on the creation of temporary intermediate objects, which can cause undue overhead in computational time and memory use.
+> 
+> As of version 0.13 (released January 2014), Pandas includes some experimental tools that allow you to directly access C-speed operations without costly allocation of intermediate arrays. These are the eval() and query() functions, which rely on the Numexpr package.
+
+This operation:
+
+```
+mask = (x > 0.5) & (y < 0.5)
+```
+
+Translates into these steps, creating intermediate objects:
+
+```
+tmp1 = (x > 0.5)
+tmp2 = (y < 0.5)
+mask = tmp1 & tmp2
+```
+
+There are two interfaces:
+
+* Pandas: it's based on the Numexpr library, but does not implement all operations the library has.
+* Numexpr: the library Pandas uses behind the scenes. It has more functions than what Pandas exposes through its `eval()` and `query()`.
+
+### Pandas `eval()` vs. `DataFrame.eval()`
+
+There a Pandas `eval()` and a `DataFrame.eval()`. Both can operate on columns, but the DataFrame version has a more succinct syntax.
+
+```python
+# Pandas eval()
+pd.eval("(df.A + df.B) / (df.C - 1)")
+
+# DataFrame eval()
+df.eval('(A + B) / (C - 1)')
+```
+
+### Assigning/modifying columns
+
+Column D will be created (or modified, it already exists).
+
+```python
+df.eval('D = (A + B) / C', inplace=True)
+```
+
+### `DataFrame.query()`
+
+The `query()` function is the DataFrame equivalent of the Pandas eval for filters.
+
+```python
+# Pandas
+result = pd.eval('df[(df.A < 0.5) & (df.B < 0.5)]')
+
+# DataFrame
+result = df.query('A < 0.5 and B < 0.5')
+```
+
+### [Performance: When to Use These Functions](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/03.12-Performance-Eval-and-Query.ipynb#scrollTo=aVbik8rnIppf)
+
+> On the performance side, eval() can be faster even when you are not maxing-out your system memory. The issue is how your temporary DataFrames compare to the size of the L1 or L2 CPU cache on your system (typically a few megabytes in 2016); if they are much bigger, then eval() can avoid some potentially slow movement of values between the different memory caches. In practice, I find that the difference in computation time between the traditional methods and the eval/query method is usually not significant–if anything, the traditional method is faster for smaller arrays! The benefit of eval/query is mainly in the saved memory, and the sometimes cleaner syntax they offer.
+
+See more in the [Pandas documentation](http://pandas-docs.github.io/pandas-docs-travis/) (search for "performance" - the exact section may vary from one version to another).
