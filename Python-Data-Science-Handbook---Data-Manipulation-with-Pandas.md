@@ -691,7 +691,7 @@ df.eval('(A + B) / (C - 1)')
 
 ### Assigning/modifying columns
 
-Column D will be created (or modified, it already exists).
+Column D will be created (or modified, if it already exists).
 
 ```python
 df.eval('D = (A + B) / C', inplace=True)
