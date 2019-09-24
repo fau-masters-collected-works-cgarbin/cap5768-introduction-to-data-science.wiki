@@ -37,3 +37,26 @@ ax[1].plot(x, np.cos(x));
 ## Figures and axes
 
 > In Matplotlib, the figure (an instance of the class plt.Figure) can be thought of as a single container that contains all the objects representing axes, graphics, text, and labels. The axes (an instance of the class plt.Axes) is what we see above: a bounding box with ticks and labels, which will eventually contain the plot elements that make up our visualization. Throughout this book, we'll commonly use the variable name `fig` to refer to a figure instance, and `ax` to refer to an axes instance or group of axes instances
+
+## [Stylesheets](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/04.11-Settings-and-Stylesheets.ipynb#scrollTo=dmKOEc4S0oEt)
+
+Predefined stylesheets:
+
+```python
+plt.style.available[:5]
+
+> ['fivethirtyeight',
+>  'seaborn-pastel',
+>  'seaborn-whitegrid',
+>  'ggplot',
+>  'grayscale']
+```
+
+```python
+# Change style for the entire session
+plt.style.use('stylename')
+
+# Only for the specific section of the code
+with plt.style.context('stylename'):
+    make_a_plot()
+```
