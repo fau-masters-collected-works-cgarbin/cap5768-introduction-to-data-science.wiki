@@ -76,6 +76,7 @@ Motivation for Seaborn:
 
 ### Convenient graphs to remember
 
+* [Pair plots](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/04.14-Visualization-With-Seaborn.ipynb#scrollTo=5JkZ7p6zEpk6): joint scatter plots of entire datasets (helps to find correlations)
 * [Faceted historgrams](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/04.14-Visualization-With-Seaborn.ipynb#scrollTo=mK9lDob-Epk_): multiple historgrams across variables
 * [Factor plots](https://colab.research.google.com/github/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/04.14-Visualization-With-Seaborn.ipynb#scrollTo=7e1Hvd2iEplG) now caleld catplots: categorical plotting
 
