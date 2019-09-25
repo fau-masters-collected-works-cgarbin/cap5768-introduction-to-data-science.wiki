@@ -6,5 +6,6 @@ This wiki is not an intro to NumPy or Pandas. It describes things I knew in prac
 
 * Chapter 2: [Introduction to NumPy](Python-Data-Science-Handbook---Introduction-to-NumPy)
 * Chapter 3: [Data Manipulation with Pandas](Python-Data-Science-Handbook---Data-Manipulation-with-Pandas)
+* Chapter 4: [Visualization with Matplotlib](Python-Data-Science-Handbook----Visualization-with-Matplotlib)
 
 And these are [things from that book that I don't yet understand](Python-Data-Science-Handbook---Things-I-don't-yet-understand).
