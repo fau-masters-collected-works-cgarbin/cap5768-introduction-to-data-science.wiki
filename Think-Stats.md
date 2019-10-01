@@ -1,6 +1,6 @@
 # Notes from Think Stats, 2<sup>nd</sup> edition
 
-## Chapter 1
+## Chapter 1 Exploratory Data Analysis
 
 What the book is about:
 
