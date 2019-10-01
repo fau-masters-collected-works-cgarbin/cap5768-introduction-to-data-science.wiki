@@ -13,7 +13,7 @@ Definitions:
     * **Longitudinal**: observes a group repeatedly over a period of time.
 * **Population**: the complete target of a study.
 * **Sample**: a subset of that population.
-* **Respondents**: the part of the sample that actually participated in the study.
+* **Respondents**: the part of the sample that actually participated in the study that oversamples Hispanics, African-Americans, and teenagers.
 * **Oversamplig**: using a larger number of samples of a population to have enough number of them to draw statistical conclusions about those samples. This, on the other hand, makes more difficult to draw conclusions about the general population.
 
 
