@@ -1,6 +1,6 @@
 # Notes from Think Stats, 2<sup>nd</sup> edition
 
-## Chapter 1 Exploratory Data Analysis
+## Chapter 1 Exploratory data analysis
 
 What the book is about:
 
@@ -36,4 +36,7 @@ Summarizing distributions:
 > * outliers: Are there extreme values far from the modes?
 
 **Summary statistics** are the statistics that answer those questions.
+
+## Chapter 3 Probability mass functions
+
 
