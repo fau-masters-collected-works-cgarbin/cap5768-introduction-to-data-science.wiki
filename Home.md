@@ -16,6 +16,12 @@ Notes from the textbook [Python Data Science Handbook](https://colab.research.go
 
 And these are [things from that book that I don't yet understand](Python-Data-Science-Handbook---Things-I-don't-yet-understand).
 
+# Notes from _Think Stats, 2<sup>nd</sup> edition_
+
+Notes from the textbook [Think Stats, 2<sup>nd</sup> edition](https://greenteapress.com/wp/think-stats-2e/).
+
+* [Entry point to all notes](Think-Stats)
+
 # Other topics
 
 Other topics I had to investigate as part of this class.
