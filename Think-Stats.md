@@ -26,7 +26,7 @@ How to describe a variable in a dataset:
 * **Frequency**: the number of times a specific value appears.
 * **Histogram**: a graph that shows the frequency.
 
-Summarizing distributions - **summary statistics**:
+Summarizing distributions:
 
 > Some of the characteristics we might want to report are:
 > * central tendency: Do the values tend to cluster around a particular point?
@@ -34,3 +34,6 @@ Summarizing distributions - **summary statistics**:
 > * spread: How much variability is there in the values?
 > * tails: How quickly do the probabilities drop o as we move away from the modes?
 > * outliers: Are there extreme values far from the modes?
+
+**Summary statistics** are the statistics that answer those questions.
+
