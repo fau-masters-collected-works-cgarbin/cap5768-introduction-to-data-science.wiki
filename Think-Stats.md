@@ -61,3 +61,16 @@ plt.hist(versicolor_petal_length, weights=sample_pct)
 
 plt.show()
 ```
+
+Difference to histogram:
+
+* A histogram maps values to integer counters.
+* A PMF maps values to floating-point probabilities.
+
+Why use PMF: we can compare distributions that have different sample sizes.
+
+## Chapter 4 Cumulative distribution functions
+
+A cumulative distribution function maps a value to its _percentile rank_. The CDF of a value _x_ is the fraction of values that are less than or equal to _x_. Being a fraction of all values, CDF's range is [0,1]. The lowest value _x_ has CDF=0 and the highest value _x_ has CDF=1.
+
+Side note: _The percentile rank of a score is the percentage of scores in its frequency distribution that are equal to or lower than it. For example, a test score that is greater than 75% of the scores of people taking the test is said to be at the 75th percentile, where 75 is the percentile rank._ ([Wikipedia](https://en.wikipedia.org/wiki/Percentile_rank))
