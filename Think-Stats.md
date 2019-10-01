@@ -39,4 +39,25 @@ Summarizing distributions:
 
 ## Chapter 3 Probability mass functions
 
+Probability mass function (PMF) maps values to their probabilities, i.e. frequency expressed as a fraction of the sample size.
 
+Sample code to plot PMF:
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+iris = sns.load_dataset("iris")
+versicolor_petal_length = iris[iris.species == 'versicolor'].petal_length
+
+# Start with a "1" for each sample, i.e. 50 x 1's
+sample_pct = np.ones(len(versicolor_petal_length))
+# Now divide by the number of samples
+# Each entry is now 1/50, i.e. the weight of each sample (2%)
+sample_pct /= len(versicolor_petal_length)
+
+plt.hist(versicolor_petal_length, weights=sample_pct)
+
+plt.show()
+```
