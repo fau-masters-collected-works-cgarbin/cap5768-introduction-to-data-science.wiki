@@ -71,6 +71,16 @@ Why use PMF: we can compare distributions that have different sample sizes.
 
 ## Chapter 4 Cumulative distribution functions
 
-A cumulative distribution function maps a value to its _percentile rank_. The CDF of a value _x_ is the fraction of values that are less than or equal to _x_. Being a fraction of all values, CDF's range is [0,1]. The lowest value _x_ has CDF=0 and the highest value _x_ has CDF=1.
+A cumulative distribution function (CDF) maps a value to its _percentile rank_. The CDF of a value _x_ is the fraction of values that are less than or equal to _x_. Being a fraction of all values, CDF's range is [0,1]. The lowest value _x_ has CDF=0 and the highest value _x_ has CDF=1.
 
 Side note: _The percentile rank of a score is the percentage of scores in its frequency distribution that are equal to or lower than it. For example, a test score that is greater than 75% of the scores of people taking the test is said to be at the 75th percentile, where 75 is the percentile rank._ ([Wikipedia](https://en.wikipedia.org/wiki/Percentile_rank))
+
+Graphic of a PDF and its features (source: Think Stats 2):
+
+![CDF example](https://github.com/fau-masters-collected-works-cgarbin/cap5768-introduction-to-data-science/blob/master/images/cdf-example.png)
+
+In this graph we can see:
+
+* About 10% of the pregnancies are shorter than 36 weeks.
+* About 90% of the pregnancies are shorter than 41 weeks.
+* Common values appear as vertical lines, e.g. the mode at 39 weeks.
