@@ -21,4 +21,4 @@ top_ten_disagreements.style.format('{:.3f}') \
                          axis='columns', low=0, high=1)
 ```
 
-Choose the colormap carefully. See guidelines and examples in [this Pandas' tutorial](https://matplotlib.org/3.1.1/tutorials/colors/colormaps.html).
+Choose the colormap carefully. See guidelines and examples in [this Pandas tutorial](https://matplotlib.org/3.1.1/tutorials/colors/colormaps.html).
