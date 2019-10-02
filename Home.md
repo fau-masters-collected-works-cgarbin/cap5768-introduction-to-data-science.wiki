@@ -27,5 +27,6 @@ Notes from the textbook [Think Stats, 2<sup>nd</sup> edition](https://greenteapr
 Other topics I had to investigate as part of this class.
 
 * [Scatter plots: what variable is used in the x- and y-axis](Scatter-plots---horizontal-and-vertical-axes)
+* [Formatting output in a Jupyter notebook](Formatting-output-in-a-Jupyter-notebook)
 
 
