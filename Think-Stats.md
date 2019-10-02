@@ -84,3 +84,7 @@ In this graph we can see:
 * About 10% of the pregnancies are shorter than 36 weeks.
 * About 90% of the pregnancies are shorter than 41 weeks.
 * Common values appear as vertical lines, e.g. the mode at 39 weeks.
+
+CDF graphs are useful for comparison of distributions. The example below shows that firstborns are slightly lighter than other babies.
+
+![CDF comparison](https://github.com/fau-masters-collected-works-cgarbin/cap5768-introduction-to-data-science/blob/master/images/cdf-comparison.png)
