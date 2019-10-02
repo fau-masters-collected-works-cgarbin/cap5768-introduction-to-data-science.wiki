@@ -155,7 +155,7 @@ Just remember:
 
 > Correlation does not imply causation
 
-We need a **randomized control trial** to establish causation. The next best option is a **natural experiment**.
+We need a **randomized controlled trial** to establish causation. The next best option is a **natural experiment**.
 
 Other than that, we can find some evidence of causation (but not definitive proof) by:
 
