@@ -13,6 +13,8 @@ with pd.option_context('display.float_format', '{:0.2f} cm'.format):
 
 List of Pandas [display options](https://pandas.pydata.org/pandas-docs/stable/user_guide/options.html).
 
+Pandas [styling documentation](https://pandas.pydata.org/pandas-docs/stable/user_guide/style.html).
+
 ## Adding a gradient to a DataFrame output
 
 ```
