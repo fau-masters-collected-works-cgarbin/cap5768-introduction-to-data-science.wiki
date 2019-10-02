@@ -154,3 +154,10 @@ def SpearmanCorr(xs, ys):
 Just remember:
 
 > Correlation does not imply causation
+
+We need a **randomized control trial** to establish causation. The next best option is a **natural experiment**.
+
+Other than that, we can find some evidence of causation (but not definitive proof) by:
+
+* Using time: if A comes before B, then A _may_ have caused B.
+* Using randomness: split a large sample into two groups, calculate their summary statistics. If one of the summary statistics varies across the groups, we can infer that there is some relationship between the variables (independent variables would result in similar summary statistics across the two groups).
