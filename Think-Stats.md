@@ -88,3 +88,41 @@ In this graph we can see:
 CDF graphs are useful for comparison of distributions. The example below shows that firstborns are slightly lighter than other babies.
 
 ![CDF comparison](https://github.com/fau-masters-collected-works-cgarbin/cap5768-introduction-to-data-science/blob/master/images/cdf-comparison.png)
+
+## Chapter 7 Relationship between variables
+
+> **Correlation** is a statistic intended to quantify the strength of the relationship between two variables.
+
+If the variables are not in the same unit or come from the same distribution, we can apply transformations to make them comparable:
+
+1. **Standard score**: number of standard deviations from the mean (subtract mean, divide by standard deviation) - **Pearson** product-moment correlation coefficient.
+1. **Rank**: index in the sorted list of values - **Spearman** rank correlation coefficient.
+
+
+> **Covariance**: is the measure of the tendency of the two variables to vary together.
+
+![equation](https://latex.codecogs.com/svg.latex?Cov%28X%2CY%29%20%3D%20%5Ctfrac%7B1%7D%7Bn%7D%5Csum%7Bdx_i%20dy_i%7D)
+
+Where _dx_ and _dy_ are deviations from the mean:
+
+![equation](https://latex.codecogs.com/svg.latex?dx_i%20%3D%20x_i%20-%20%5Cbar%7Bx%7D)
+
+![equation](https://latex.codecogs.com/svg.latex?dy_i%20%3D%20y_i%20-%20%5Cbar%7By%7D)
+
+_Cov_ is the dot product of the deviations, divided by their lengths (which must be the same). It has, therefore, the same properties as the dot product:
+
+* Maximized when the vectors are identical
+* Zero if they are orthogonal
+* Negative when they point to opposite directions
+
+Covariance is rarely reported because it's hard to interpret, starting with its unit.
+
+These alternatives are used:
+
+* **Pearson's correlation**: a value between -1 and +1. Works for linear relationships with normally distributed variables; fails for non-linear, skewed distributions and outliers.
+* **Spearman's rank correlation**: works with skewed distributions and outliers.
+
+
+
+
+
