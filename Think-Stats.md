@@ -122,7 +122,35 @@ These alternatives are used:
 * **Pearson's correlation**: a value between -1 and +1. Works for linear relationships with normally distributed variables; fails for non-linear, skewed distributions and outliers.
 * **Spearman's rank correlation**: works with skewed distributions and outliers.
 
+### Pearson's correlation
 
+It divides the deviations by the standard deviation, which results in standard scores.
 
+![equation](https://latex.codecogs.com/gif.latex?\rho&space;=&space;\frac{&space;(x_i&space;-&space;\bar{x})&space;}{S_x}\frac{&space;(y_i&space;-&space;\bar{y})&space;}{S_y}&space;=&space;\frac{Cov(X,Y)}{S_xS_y})
 
+Where S<sub>x</sub> and S<sub>y</sub> are the standard deviations.
 
+Because Pearson's correlation measures only linear relationships, when it is near zero we cannot conclude that there is no relationship. In those cases, we should look at the scatter plot of the data to verify if we have a non-linear relationship.
+
+Pearson's correlation also does not work well for skewed (non-normal) distributions and in the presence of outliers.
+
+### Spearman's correlation
+
+Spearman's correlation mitigates the effect of skewed distributions and outliers, which affect Pearson's correlation.
+
+It is calculated by calculating the Pearson's correlation of the rank of the variable, instead of the value of the variables.
+
+From the book:
+
+```python
+def SpearmanCorr(xs, ys):
+    xranks = pandas.Series(xs).rank()
+    yranks = pandas.Series(ys).rank()
+    return Corr(xranks, yranks)
+``` 
+
+### Correlation and causation
+
+Just remember:
+
+> Correlation does not imply causation
