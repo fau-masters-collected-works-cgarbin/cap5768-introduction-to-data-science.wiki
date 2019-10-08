@@ -89,6 +89,18 @@ CDF graphs are useful for comparison of distributions. The example below shows t
 
 ![CDF comparison](https://github.com/fau-masters-collected-works-cgarbin/cap5768-introduction-to-data-science/blob/master/images/cdf-comparison.png)
 
+## Chapter 5 Modeling distributions
+
+* **Empirical distribution**: based on empirical observations, therefore finite samples by definition. What we have seen so far (chapters above).
+* **Analytic distribution**: based on a mathematical function, therefore infinite samples by definition.
+
+Analytic distributions can be used to **model** empirical distributions.
+
+Why create models:
+
+* Remove measurement errors or quirks: the model leaves out the details, smoothing out errors and other issues cause by data collection.
+* Data compression: the parameters of a model can summarize a large dataset.
+
 ## Chapter 7 Relationship between variables
 
 > **Correlation** is a statistic intended to quantify the strength of the relationship between two variables.
