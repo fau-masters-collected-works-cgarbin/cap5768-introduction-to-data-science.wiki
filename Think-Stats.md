@@ -101,6 +101,16 @@ Why create models:
 * Remove measurement errors or quirks: the model leaves out the details, smoothing out errors and other issues cause by data collection.
 * Data compression: the parameters of a model can summarize a large dataset.
 
+## Chapter 6 Probability density functions
+
+The probability density function (PDF) is the derivative of the cumulative distribution function (CDF).
+
+The value of a PDF at a specific point _x_ is not a probability, it's a probability _density_. It's calculated by integrating the PDF to that point (i.e. it's the area under the graph up to that point).
+
+Why it doesn't make sense to calculate a probability: analytic distributions have infinite values, thus the probability of a sample having an exact value is zero. For example, it is not possible for _x_ to be exactly 5. It would have to be 5.0000000.....(lots of zeros), which is not possible.
+
+See [Wikipedia](https://en.wikipedia.org/wiki/Probability_density_function) for a helpful explanation.
+
 ## Chapter 7 Relationship between variables
 
 > **Correlation** is a statistic intended to quantify the strength of the relationship between two variables.
