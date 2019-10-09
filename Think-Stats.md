@@ -194,3 +194,19 @@ Other than that, we can find some evidence of causation (but not definitive proo
 
 ## Chapter 9 Hypothesis testing
 
+> The fundamental question we want to address is whether the effects we see in a sample are likely to appear in the larger population.
+
+### Classical hypothesis testing
+
+> The goal of classical hypothesis testing is to answer the question, "Given a sample and an apparent effect, what is the probability of seeing such an effect by chance?"
+
+How to answer that question:
+
+1. Quantify the size of the apparent effect with a **test statistic**.
+1. Define a **null hypothesis**, a model of the system based on the assumption that the apparent effect is _not_ real.
+1. Compute a **p-vale**, the probability of seeing the apparent effect if the null hypothesis is _not_ true.
+1. Interpret the result: low p-value = **statistically significant** result = effect unlikely to have happened by chance = effect more likely to appear in the larger population.
+
+Similar to **proof by contradiction**: assume that A is false, if the assumption leads to a contradiction (low p-value), A must be true.
+
+
