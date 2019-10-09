@@ -183,3 +183,14 @@ Other than that, we can find some evidence of causation (but not definitive proo
 
 * Using time: if A comes before B, then A _may_ have caused B.
 * Using randomness: split a large sample into two groups, calculate their summary statistics. If one of the summary statistics varies across the groups, we can infer that there is some relationship between the variables (independent variables would result in similar summary statistics across the two groups).
+
+## Chapter 8 Estimation
+
+* **Estimation**: the process of inferring the parameters of a distribution from a sample.
+* **Estimator**: a statistic used to estimate a parameter (e.g. mean, mode, etc.).
+    * Maximum likelihood estimator (MLE): an estimator that has the highest chance of being right (it's not necessarily the mean).
+* **Standard error** (SE): a measure of how far we expect the estimate to be off, on average. For example, MSE or RMSE.
+* **Confidence interval** (CI): range that includes a given fraction of the sampling distribution, e.g. the 90% confidence interval is the range from the 5<sup>th</sup> to the 95<sup>th</sup> percentile.
+
+## Chapter 9 Hypothesis testing
+
