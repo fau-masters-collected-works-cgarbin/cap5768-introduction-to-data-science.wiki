@@ -203,10 +203,9 @@ Other than that, we can find some evidence of causation (but not definitive proo
 How to answer that question:
 
 1. Quantify the size of the apparent effect with a **test statistic**.
-1. Define a **null hypothesis**, a model of the system based on the assumption that the apparent effect is _not_ real.
-1. Compute a **p-value**, the probability of seeing the apparent effect if the null hypothesis is _not_ true.
+1. Define a **null hypothesis**, a model of the system based on the assumption that the apparent effect is _not_ real. In other words, the apparent effect is caused by chance.
+1. Compute a **p-value**, the probability of seeing the apparent effect if the null hypothesis is _not_ true (i.e. the probability that the effect could occur by chance).
 1. Interpret the result: low p-value = **statistically significant** result = effect unlikely to have happened by chance = effect more likely to appear in the larger population.
 
 Similar to **proof by contradiction**: assume that A is false, if the assumption leads to a contradiction (low p-value), A must be true.
-
 
