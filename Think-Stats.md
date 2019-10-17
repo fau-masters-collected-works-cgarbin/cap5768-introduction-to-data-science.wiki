@@ -218,6 +218,21 @@ _Least square_ &rarr; minimizes the mean squared error (MSE) between the fitted 
 We use MSE because:
 
 * It treats positive and negative residuals the same (otherwise they could cancel themselves out).
-* It gives more weight to large residual, but not that large (could cause them to dominate the error).
+* It gives more weight to large residuals, but not that large (could cause them to dominate the error).
 
 **Goodness of fit**: a measure of the quality of a linear model. One of the simplest is the standard deviation of the residual. For a linear model, std(res) = RMSE (root mean squared error).
+
+## Chapter 11 Regression
+
+**Regression**: fitting a model to data.
+
+> The goal of regression analysis is to describe the relationship between one set
+> of variables, called the dependent variables, and another set of variables,
+> called independent or explanatory variables.
+
+* Simple regression: only one explanatory variable.
+* Multiple regression: more than one explanatory variable (goal of this chapter).
+
+## Chapter 12 Time series analysis
+
+...got nothing for this one. See highlights in the book.
