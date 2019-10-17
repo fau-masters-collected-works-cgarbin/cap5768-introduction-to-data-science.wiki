@@ -205,7 +205,19 @@ How to answer that question:
 1. Quantify the size of the apparent effect with a **test statistic**.
 1. Define a **null hypothesis**, a model of the system based on the assumption that the apparent effect is _not_ real. In other words, the apparent effect is caused by chance.
 1. Compute a **p-value**, the probability of seeing the apparent effect if the null hypothesis is _not_ true (i.e. the probability that the effect could occur by chance).
-1. Interpret the result: low p-value = **statistically significant** result = effect unlikely to have happened by chance = effect more likely to appear in the larger population.
+1. Interpret the result: low p-value &rarr; **statistically significant** result &rarr; effect unlikely to have happened by chance &rarr; effect more likely to appear in the larger population.
 
 Similar to **proof by contradiction**: assume that A is false, if the assumption leads to a contradiction (low p-value), A must be true.
 
+## Chapter 10 Linear least squares
+
+**Linear least square fit** measures the slope of a relationship (correlation coefficient measure the strength and sign).
+
+_Least square_ &rarr; minimizes the mean squared error (MSE) between the fitted line and the data samples.
+
+We use MSE because:
+
+* It treats positive and negative residuals the same (otherwise they could cancel themselves out).
+* It gives more weight to large residual, but not that large (could cause them to dominate the error).
+
+**Goodness of fit**: a measure of the quality of a linear model. One of the simplest is the standard deviation of the residual. For a linear model, std(res) = RMSE (root mean squared error).
