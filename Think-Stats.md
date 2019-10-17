@@ -211,7 +211,7 @@ Similar to **proof by contradiction**: assume that A is false, if the assumption
 
 ## Chapter 10 Linear least squares
 
-**Linear least square fit** measures the slope of a relationship (correlation coefficient measure the strength and sign).
+**Linear least square fit** measures the slope of a relationship. It complements correlation coefficient, which measures the strength and sign of the relationship.
 
 _Least square_ &rarr; minimizes the mean squared error (MSE) between the fitted line and the data samples.
 
