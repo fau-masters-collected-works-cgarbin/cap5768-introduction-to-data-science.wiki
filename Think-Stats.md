@@ -75,7 +75,7 @@ A cumulative distribution function (CDF) maps a value to its _percentile rank_. 
 
 Side note: _The percentile rank of a score is the percentage of scores in its frequency distribution that are equal to or lower than it. For example, a test score that is greater than 75% of the scores of people taking the test is said to be at the 75th percentile, where 75 is the percentile rank._ ([Wikipedia](https://en.wikipedia.org/wiki/Percentile_rank))
 
-Graphic of a PDF and its features (source: Think Stats 2):
+Graphic of a CDF and its features (source: Think Stats 2):
 
 ![CDF example](https://github.com/fau-masters-collected-works-cgarbin/cap5768-introduction-to-data-science/blob/master/images/cdf-example.png)
 
