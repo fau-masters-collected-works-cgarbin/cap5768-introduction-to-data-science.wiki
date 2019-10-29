@@ -257,3 +257,4 @@ Kaplan-Meier estimation: use the samples to estimate the hazard function, then e
 
 > if we add up _n_ values from almost any distribution, the distribution of the sum converges to normal as _n_ increases.
 
+**To investigate**: understand why the CLT is important in hypotheses test. 
