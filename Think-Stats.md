@@ -251,3 +251,9 @@ What we use to estimate a survival curve for an entire population when we have l
 
 Kaplan-Meier estimation: use the samples to estimate the hazard function, then estimate the CDF from there (the survival curve is 1-CDF).
 
+## Chapter 14 Analytical methods
+
+### Central limit theorem
+
+> if we add up _n_ values from almost any distribution, the distribution of the sum converges to normal as _n_ increases.
+
