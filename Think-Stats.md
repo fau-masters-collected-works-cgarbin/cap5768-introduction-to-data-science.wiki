@@ -236,3 +236,18 @@ We use MSE because:
 ## Chapter 12 Time series analysis
 
 ...got nothing for this one. See highlights in the book.
+
+## Chapter 13 Survival analysis
+
+> Survival analysis is a way to describe how long things last. It is often used to study human lifetimes, but it also applies to \survival" of mechanical and electronic components, or more generally to intervals in time before an event.
+
+"Survival" is the complement of CDF: S(t) = 1 - CDF(t).
+
+> the hazard function maps from a time, t, to the fraction of [events] that continue until t and then end at t.
+
+### Inferring survival curves
+
+What we use to estimate a survival curve for an entire population when we have limited observations: samples that have had the event (e.g. pieces of equipment that had a defect) and samples that have not had the defect (e.g. pieces of equipment that are defect-free), the "survivors".
+
+Kaplan-Meier estimation: use the samples to estimate the hazard function, then estimate the CDF from there (the survival curve is 1-CDF).
+
