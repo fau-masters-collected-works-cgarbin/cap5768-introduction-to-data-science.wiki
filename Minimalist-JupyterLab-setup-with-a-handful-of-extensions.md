@@ -36,5 +36,5 @@ Now we need to add some JupyterLab tools and extensions. We will install these t
 
 * [The code formatter](https://jupyterlab-code-formatter.readthedocs.io/en/latest/), to help us write good code, that conforms to what other Python users expect (the official style guide for Python is known as [PEP-8](https://www.python.org/dev/peps/pep-0008/)).
 * [A variable inspector](https://jupyter-contrib-nbextensions.readthedocs.io/en/latest/nbextensions/varInspector/README.html?highlight=varinspector), so we don't have to litter our notebook with `print(...)` to understand what is going on. This is a great time saver.
-* [The Jupyter debugger](https://jupyterlab.readthedocs.io/en/stable/user/debugger.html) to let us debug code without littering it with `print` statements.
+* [The Jupyter debugger](https://jupyterlab.readthedocs.io/en/stable/user/debugger.html) to let us debug code.
 
