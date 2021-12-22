@@ -25,11 +25,15 @@ pandas
 matplotlib
 seaborn
 
-# For the JupyterLab code formatted
+# For the JupyterLab code formatter
 # See more information below
 jupyterlab_code_formatter
 black
 isort
+
+# For the JupyterLab variable inspector extension
+# See more information below
+lckr-jupyterlab-variableinspector
 ```
 
 Save the text above into a `requirements.txt` file, then install all dependencies (it is strongly recommended to [create a separate environment first](https://docs.python.org/3/tutorial/venv.html)):
@@ -41,7 +45,7 @@ Save the text above into a `requirements.txt` file, then install all dependencie
 Now we need to add some JupyterLab tools and extensions. We will install these tools and extensions (remember, it's a minimalist environment):
 
 * [The code formatter](https://jupyterlab-code-formatter.readthedocs.io/en/latest/), to help us write good code, that conforms to what other Python users expect (the official style guide for Python is known as [PEP-8](https://www.python.org/dev/peps/pep-0008/)). The pre-requisites (`jupyterlab_code_formatter`and the default formatters `black` and `isort`) have already been installed as part of the `requirements.txt` we created above. You can go directly to the [instructions to use the formatters](https://jupyterlab-code-formatter.readthedocs.io/en/latest/how-to-use.html).
-* [A variable inspector](https://jupyter-contrib-nbextensions.readthedocs.io/en/latest/nbextensions/varInspector/README.html?highlight=varinspector), so we don't have to litter our notebook with `print(...)` to understand what is going on. This is a great time saver.
+* [A variable inspector](https://github.com/lckr/jupyterlab-variableInspector), so we don't have to litter our notebook with `print(...)` to understand what is going on. This is a great time saver. The extension has already been installed as part of the `requirements.txt`we created above. To open the inspector, right-click on a cell and choose `Open Variable Inspector`). You may want to move the inspector tab to the side to see the code and the variables at the same time.
 * [The Jupyter debugger](https://jupyterlab.readthedocs.io/en/stable/user/debugger.html) to let us debug code.
 
 ## JupyterLab extensions
