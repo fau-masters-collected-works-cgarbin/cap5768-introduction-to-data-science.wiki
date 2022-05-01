@@ -1,3 +1,7 @@
+***
+**NOTE**: You may also want to check out [Visual Studio Code support for notebooks](https://code.visualstudio.com/docs/datascience/jupyter-notebooks). It started out weak but has been evolving quickly. Visual Studio Code offers better support for code styling, lining (static code checkers), and debugging.
+***
+
 How to set up a minimalist [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/) for data science, with a handful of useful tools and extensions.
 
 Getting started:
@@ -45,9 +49,9 @@ Save the text above into a `requirements.txt` file, then install all dependencie
 Now we need to add some JupyterLab tools and extensions. We will install these tools and extensions (remember, it's a minimalist environment):
 
 * [The code formatter](https://jupyterlab-code-formatter.readthedocs.io/en/latest/), to help us write good code, that conforms to what other Python users expect (the official style guide for Python is known as [PEP-8](https://www.python.org/dev/peps/pep-0008/)). The pre-requisites (`jupyterlab_code_formatter`and the default formatters `black` and `isort`) have already been installed as part of the `requirements.txt` we created above. You can go directly to the [instructions to use the formatters](https://jupyterlab-code-formatter.readthedocs.io/en/latest/how-to-use.html).
-* [A variable inspector](https://github.com/lckr/jupyterlab-variableInspector), so we don't have to litter our notebook with `print(...)` to understand what is going on. This is a great time saver. The extension has already been installed as part of the `requirements.txt`we created above. To open the inspector, right-click on a cell and choose `Open Variable Inspector`). You may want to move the inspector tab to the side to see the code and the variables at the same time.
+* [A variable inspector](https://github.com/lckr/jupyterlab-variableInspector), so we don't have to litter our notebook with `print(...)` to understand what is going on. This is a great time saver. The extension has already been installed as part of the `requirements.txt` we created above. To open the inspector, right-click on a cell and choose `Open Variable Inspector`). You may want to move the inspector tab to the side to see the code and the variables at the same time.
 * [The Jupyter debugger](https://jupyterlab.readthedocs.io/en/stable/user/debugger.html) to let us debug code.
 
 ## JupyterLab extensions
 
-In addition to the extensions lists above, JupyterLab has a [list of community-supported extensions](https://jupyter-contrib-nbextensions.readthedocs.io/en/latest/index.html).
+In addition to the extension lists above, JupyterLab has a [list of community-supported extensions](https://jupyter-contrib-nbextensions.readthedocs.io/en/latest/index.html).
