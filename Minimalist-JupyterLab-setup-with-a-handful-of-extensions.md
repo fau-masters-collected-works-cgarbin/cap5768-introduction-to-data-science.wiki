@@ -1,5 +1,5 @@
 ***
-**NOTE**: You may also want to check out [Visual Studio Code support for notebooks](https://code.visualstudio.com/docs/datascience/jupyter-notebooks). It started out weak but has been evolving quickly. Visual Studio Code offers better support for code styling, lining (static code checkers), and debugging.
+**NOTE**: You may also want to check out [Visual Studio Code support for notebooks](https://code.visualstudio.com/docs/datascience/jupyter-notebooks). It started out weak but has been evolving quickly. Visual Studio Code offers better support for code styling, [linting (static code checkers)](https://code.visualstudio.com/docs/python/linting), and [debugging](https://code.visualstudio.com/docs/datascience/jupyter-notebooks#_debug-a-jupyter-notebook).
 ***
 
 How to set up a minimalist [JupyterLab](https://jupyterlab.readthedocs.io/en/stable/) for data science, with a handful of useful tools and extensions.
